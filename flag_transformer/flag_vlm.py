@@ -85,6 +85,7 @@ def read_patches(img):
     px = np.asarray(img)
     x0, y0 = int(W * (1 - BOX) / 2), int(H * (1 - BOX) / 2)
     x1, y1 = W - x0, H - y0
+    words = pixel_words(px[y0:y1, x0:x1])           # classify every pixel in the box once
     grid = np.zeros((ROWS, COLS), dtype=int)
     counts = np.zeros((ROWS, COLS, 7), dtype=int)
     rects = {}
@@ -94,7 +95,7 @@ def read_patches(img):
             ya, yb = y0 + (y1 - y0) * r // ROWS, y0 + (y1 - y0) * (r + 1) // ROWS
             ca, cb = xa + (xb - xa) // 4, xb - (xb - xa) // 4           # middle half only
             cya, cyb = ya + (yb - ya) // 4, yb - (yb - ya) // 4
-            votes = np.bincount(pixel_words(px[cya:cyb, ca:cb]).ravel(), minlength=7)
+            votes = np.bincount(words[cya - y0:cyb - y0, ca - x0:cb - x0].ravel(), minlength=7)
             counts[r, c] = votes
             grid[r, c] = int(np.argmax(votes))                         # most votes wins
             rects[r, c] = (xa, ya, xb, yb)
