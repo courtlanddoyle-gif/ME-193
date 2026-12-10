@@ -1,0 +1,8 @@
+build/
+out/
+tts/*.onnx
+tts/*.onnx.json
+vo/scratch/
+clips/
+sources/
+__pycache__/

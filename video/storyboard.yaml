@@ -1,0 +1,164 @@
+# Reliable Automatic Chicken Coop Door: design video storyboard.
+# Edit wording, timing and text positions here; then re-run:  python3 render.py
+#
+# Per scene:
+#   min_duration: the scene is never shorter than this. It grows automatically if the
+#                 narration (or a text element's reading time) needs more room.
+#   vo_start:     seconds into the scene when the narration starts.
+#   narration:    one string per sentence (used for the scratch voice and the captions).
+#   text:         on-screen text. kind = title | body | box (cream on brown) | label.
+#                 at: seconds into the scene, or cue: a word/phrase in the narration
+#                 (the element appears as that word is spoken). x, y = top-left in px
+#                 at 1920x1080 (for align: center, x is the centre).
+# Fixed rules enforced by the pipeline: text never moves, fades in <= 0.3 s, stays on
+# screen >= max(3 s, words / 2.5 + 1.5 s) after it appears.
+
+video:
+  width: 1920
+  height: 1080
+  fps: 30
+  max_total: 120.0
+  scene_tail: 0.6        # silence after the narration before the next scene
+  text_fade: 0.25
+
+chapters:
+  A: {title: "The problem", scenes: [1, 2]}
+  B: {title: "Our solution and how it works", scenes: [3, 4, 5, 6, 7]}
+  C: {title: "Using it", scenes: [8, 9]}
+  D: {title: "How we designed and built it", scenes: [10, 11]}
+
+scenes:
+  - id: 1
+    chapter: A
+    min_duration: 7.5
+    vo_start: 0.6
+    narration:
+      - "This is our reliable automatic chicken coop door."
+    text:
+      - {kind: title, lines: ["Reliable Automatic", "Chicken Coop Door"], x: 140, y: 150, size: 104, at: 0.0}
+      - {kind: box, lines: ["Client: Steven Bell", "Team: Joshua Corbett, Courtland Doyle,", "Raphael Lemus Solis"], x: 140, y: 470, size: 44, at: 0.3}
+
+  - id: 2
+    chapter: A
+    min_duration: 14
+    vo_start: 0.4
+    narration:
+      - "Raccoons and foxes hunt at night, and one missed closing can cost a whole flock."
+      - "Today's automatic doors fail when it matters: ice jams them, water and insects short the electronics, and batteries die in the cold."
+    text:
+      - {kind: title, lines: ["One open night can", "cost the whole flock"], x: 120, y: 92, size: 88, at: 0.0}
+      - {kind: box, lines: ["Existing doors jam, short out,", "and fail silently"], x: 120, y: 344, size: 46, cue: "Today's"}
+
+  - id: 3
+    chapter: B
+    min_duration: 8.5
+    vo_start: 0.4
+    narration:
+      - "Our solution: a vertical door on a cable-loop drive, with sealed electronics and a manual release, built to be trusted every night."
+    text:
+      - {kind: title, lines: ["Our solution"], x: 140, y: 110, size: 96, at: 0.0}
+      - {kind: body, lines: ["Vertical door"], x: 172, y: 320, cue: "vertical door"}
+      - {kind: body, lines: ["Cable-loop drive"], x: 172, y: 410, cue: "cable-loop"}
+      - {kind: body, lines: ["Sealed electronics"], x: 172, y: 500, cue: "sealed"}
+      - {kind: body, lines: ["Manual release"], x: 172, y: 590, cue: "manual release"}
+
+  - id: 4
+    chapter: B
+    min_duration: 12
+    vo_start: 0.4
+    narration:
+      - "The door rides on drawer slides."
+      - "A stainless cable loops over pulleys above and below it and wraps around a two-inch drum, so the gearmotor pulls the door both up and down."
+    text:
+      - {kind: title, lines: ["How it works"], x: 120, y: 110, size: 96, at: 0.0}
+      - {kind: body, lines: ["Door rides on", "drawer slides"], x: 152, y: 320, cue: "drawer slides"}
+      - {kind: body, lines: ["Cable loop pulls", "both up and down"], x: 152, y: 500, cue: "stainless"}
+
+  - id: 5
+    chapter: B
+    min_duration: 10.6
+    vo_start: 0.6
+    footage: {file: clips/door_open_close.mp4, start: 0.3, volume_db: -30}
+    narration:
+      - "Here it is opening and closing on battery power."
+    text:
+      - {kind: title, lines: ["Real test footage"], x: 900, y: 300, size: 88, at: 0.0}
+      - {kind: box, lines: ["Opening and closing", "on battery power"], x: 900, y: 450, size: 48, at: 0.3}
+
+  - id: 6
+    chapter: B
+    min_duration: 11
+    vo_start: 0.4
+    narration:
+      - "The gearmotor doesn't backdrive, so an animal lifting the door can't turn the drum, even with the battery dead."
+      - "In testing, it held ten pounds without slipping."
+    text:
+      - {kind: title, lines: ["Can a raccoon lift it?"], x: 120, y: 110, size: 88, at: 0.0}
+      - {kind: body, lines: ["Gearmotor won't backdrive"], x: 152, y: 320, cue: "gearmotor"}
+      - {kind: body, lines: ["Held 10 lb in testing"], x: 152, y: 420, cue: "In testing"}
+
+  - id: 7
+    chapter: B
+    min_duration: 9.9
+    vo_start: 0.5
+    footage: {file: clips/waterproof_test.MOV, start: 0.3, volume_db: null}
+    narration:
+      - "The battery and electronics sit in sealed, waterproof boxes."
+      - "Under running water, the inside stays dry."
+    text:
+      - {kind: title, lines: ["Real test footage"], x: 900, y: 300, size: 88, at: 0.0}
+      - {kind: box, lines: ["Sealed IP67 box:", "dry inside"], x: 900, y: 450, size: 48, at: 0.3}
+
+  - id: 8
+    chapter: C
+    min_duration: 13
+    vo_start: 0.4
+    narration:
+      - "To use it, join the door's own Wi-Fi network from your phone; no internet or subscription needed."
+      - "Tap Open, Close, or Stop."
+      - "The motor also stops on its own if you let go or the connection drops."
+    text:
+      - {kind: title, lines: ["Using it"], x: 140, y: 110, size: 96, at: 0.0}
+      - {kind: body, lines: ["Join the door's Wi-Fi"], x: 172, y: 320, cue: "join"}
+      - {kind: body, lines: ["Tap Open, Close, or Stop"], x: 172, y: 420, cue: "Tap Open"}
+      - {kind: body, lines: ["Stops automatically", "for safety"], x: 172, y: 520, cue: "The motor also"}
+
+  - id: 9
+    chapter: C
+    min_duration: 7.5
+    vo_start: 0.4
+    narration:
+      - "If anything fails, pull the cotter pin and lift the door by hand, with about two pounds of force."
+    text:
+      - {kind: title, lines: ["Manual backup"], x: 120, y: 110, size: 96, at: 0.0}
+      - {kind: body, lines: ["Pull the pin,", "lift by hand:", "about 2 lbf"], x: 152, y: 320, size: 52, cue: "pull the cotter"}
+
+  - id: 10
+    chapter: D
+    min_duration: 12
+    vo_start: 0.4
+    narration:
+      - "Our first prototype used a power screw that was too slow, so we compared four drives and chose the cable loop, built from plywood, drawer slides, stainless cable, and sealed boxes."
+    text:
+      - {kind: title, lines: ["How we built it"], x: 120, y: 96, size: 88, at: 0.0}
+      - {kind: body, lines: ["Prototype 1: power screw, too slow"], x: 152, y: 250, cue: "first prototype"}
+      - {kind: body, lines: ["Chose a cable loop"], x: 1090, y: 250, cue: "chose"}
+      # labels under the four drive sketches (stationary; the sketches stay above them)
+      - {kind: label, lines: ["Power screw"], x: 330, y: 856, size: 44, align: center, cue: "compared"}
+      - {kind: label, lines: ["Rack & pinion"], x: 750, y: 856, size: 44, align: center, cue: "compared"}
+      - {kind: label, lines: ["Worm gear"], x: 1170, y: 856, size: 44, align: center, cue: "compared"}
+      - {kind: label, lines: ["Cable loop"], x: 1590, y: 856, size: 44, align: center, cue: "compared"}
+
+  - id: 11
+    chapter: D
+    min_duration: 8.5
+    vo_start: 0.4
+    narration:
+      - "Next, we're adding scheduled opening and closing, limit switches, and longer battery life."
+      - "Thank you!"
+    text:
+      - {kind: title, lines: ["Next steps"], x: 120, y: 110, size: 96, at: 0.0}
+      - {kind: body, lines: ["Scheduled open and close"], x: 152, y: 320, cue: "scheduled"}
+      - {kind: body, lines: ["Limit switches"], x: 152, y: 420, cue: "limit switches"}
+      - {kind: body, lines: ["Longer battery life"], x: 152, y: 520, cue: "longer battery"}
+      - {kind: title, lines: ["Thank you!"], x: 120, y: 700, size: 104, from_end: 3.0}
