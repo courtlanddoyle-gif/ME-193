@@ -120,7 +120,7 @@ def chick(scale=1.0, seed=5, facing=1, pecking=False):
 
 
 # --------------------------------------------------------------------------- coop
-def coop_body(scale=1.0, seed=7, door_open=1.0):
+def coop_body(scale=1.0, seed=7, door_open=None):
     """Coop walls, legs and ramp. door_open: 0 closed .. 1 open (door raised)."""
     d = Ink(560, 420, scale, seed)
     # legs
@@ -159,6 +159,9 @@ def coop_body(scale=1.0, seed=7, door_open=1.0):
     # guides
     for x in (160, 270):
         d.shape_ink([(x, 70), (x + 10, 70), (x + 10, 312), (x, 312)], w=1.6, smooth=False)
+    if door_open is None:
+        _ramp_and_ground(d, rng)
+        return d.image()
     # sliding door
     lift = 140 * door_open
     dy0 = 160 - lift
@@ -168,7 +171,11 @@ def coop_body(scale=1.0, seed=7, door_open=1.0):
         d.line([(174, dy0 + k * 30), (266, dy0 + k * 30)], w=1.0, smooth=False, taper=0.05)
     d.line(door + [door[0]], w=2.4, smooth=False, taper=0.01)
     d.line([(214, dy0 + 140), (226, dy0 + 140)], w=3, smooth=False)
-    # ramp
+    _ramp_and_ground(d, rng)
+    return d.image()
+
+
+def _ramp_and_ground(d, rng):
     ramp = [(170, 312), (270, 312), (330, 400), (230, 400)]
     d.shape_ink(ramp, w=2.4, smooth=False)
     for k in range(1, 5):
@@ -182,6 +189,17 @@ def coop_body(scale=1.0, seed=7, door_open=1.0):
         for k in range(5):
             d.line([(x + k * 4, 404), (x + k * 4 + rng.uniform(-6, 6), 404 - rng.uniform(8, 18))], w=1.1, taper=0.6)
     d.line([(20, 404), (540, 406)], w=1.6, taper=0.2)
+
+
+def coop_door(scale=1.0, seed=9):
+    """The coop's sliding door on its own (design units match coop_body: 96 x 150)."""
+    d = Ink(100, 154, scale, seed)
+    door = [(2, 2), (98, 2), (98, 152), (2, 152)]
+    d.fill(door, WOOD, smooth=False)
+    for k in range(1, 5):
+        d.line([(4, 2 + k * 30), (96, 2 + k * 30)], w=1.0, smooth=False, taper=0.05)
+    d.line(door + [door[0]], w=2.4, smooth=False, taper=0.01)
+    d.line([(44, 142), (56, 142)], w=3, smooth=False)
     return d.image()
 
 
