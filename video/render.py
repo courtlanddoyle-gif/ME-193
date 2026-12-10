@@ -45,7 +45,8 @@ def render_scene(sid):
     sc = build_scene(tm)
     path = os.path.join(BUILD, "scenes", f"scene_{sid:02d}.mp4")
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080",
-                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "14",
+                           "-tune", "animation", "-x264-params", "keyint=150:min-keyint=30",
                            "-pix_fmt", "yuv420p", "-r", str(FPS), path], stdin=subprocess.PIPE)
     text_hashes = [set() for _ in sc.texts]
     clip_idx = []
@@ -146,8 +147,10 @@ def build_audio(timings, total, reports):
             bed[i:i + len(r)] += r[: len(bed) - i] * 10 ** (-34 / 20)
     mix = vo + bed
     mix = mix[: int(round(total * SR))]
-    # final loudness -16 LUFS, true-peak kept under -1.5 dBFS
-    g = 10 ** ((-16 - loud(mix)) / 20)
+    # final loudness -16 LUFS measured on the stereo file we deliver (the mono mix is
+    # copied to both channels, which reads 3 LU louder than mono), true peak under -1.5 dBFS
+    st = pyln.Meter(SR).integrated_loudness(np.stack([mix, mix], 1))
+    g = 10 ** ((-16 - st) / 20)
     mix *= g
     up = signal.resample_poly(mix, 4, 1)
     peak = np.abs(up).max()
