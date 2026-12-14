@@ -253,9 +253,10 @@ class S01(Scene):
         roof_y = kf(t, [(0.5, -320.0), (1.4, by - 220 * 1.1)])
         self.coop.draw(f, bx, by, s, door_open=1.0, roof_y=roof_y, body_y=body_y)
         hx = kf(t, [(1.3, 1960.0), (3.0, 1500.0)])
-        self.hen.draw(f, hx, 720, s)
+        bob = 6 * math.sin(s * 1.7) if 1.3 < t < 3.0 else 0
+        self.hen.draw(f, hx, 720 + bob, s, rot=(3 if (s % 2 and t < 3.0) else 0))
         cx = kf(t, [(2.2, -260.0), (3.4, 150.0)])
-        self.chick.draw(f, cx, 830, s)
+        self.chick.draw(f, cx, 830 - (12 if (s % 3 == 0 and t < 3.4) else 0), s)
         cx2 = kf(t, [(2.6, -260.0), (3.8, 360.0)])
         self.chick2.draw(f, cx2, 845, s)
 
@@ -275,14 +276,14 @@ class S02(Scene):
 
     def draw_art(self, f, t, s):
         mx = 1610
-        my = kf(t, [(0.2, 520.0), (1.7, 50.0)])
+        my = kf(t, [(0.0, 520.0), (5.0, 50.0)], fn=lin)
         self.moon.draw(f, mx, my, s)
         self.coop.draw(f, 1250, 560, s, door_open=1.0)
         rx = kf(t, [(0.2, -470.0), (6.5, 800.0)], fn=lin)
         moving = t < 6.5
         self.rac[(s // 2) % 2 if moving else 0].draw(f, rx, 770, s)
         fx = kf(t, [(self.t_fox + 1.5, -420.0), (self.t_fox + 6.5, 120.0)], fn=lin)
-        self.fox[0].draw(f, fx, 800, s)
+        self.fox[0].draw(f, fx, 800, s, rot=(2 if (s % 2 and fx < 120) else 0))
         for cut, t0, x in self.icons:
             if t >= t0:
                 dy = -14 if t < t0 + 0.1 else 0
@@ -366,12 +367,12 @@ class S07(FootageScene):
         self.chick = Cutout(art.chick(1.0, facing=-1, pecking=True), seed=710)
 
     def draw_art(self, f, t, s):
-        # each drop falls in once, then stays put
-        rest = [(1650, 120), (1790, 300), (1680, 480), (1810, 660), (1700, 820)]
-        for k, (cut, (x, y)) in enumerate(zip(self.drops, rest)):
-            t0 = 0.3 + 0.25 * k
-            if t >= t0:
-                cut.draw(f, x, kf(t, [(t0, -120.0), (t0 + 0.6, float(y))]), s)
+        for k, cut in enumerate(self.drops):
+            period = 2.0
+            ph = ((t + k * 0.43) % period) / period
+            x = 1630 + (k * 53) % 230
+            y = 20 + ph * 820
+            cut.draw(f, x, y, s)
         self.chick.draw(f, 1380, 820, s)
 
 
@@ -390,8 +391,13 @@ class S06(Scene):
         x0 = dx - 262
         y0 = dy - 96 + 8
         enter = kf(t, [(0.2, -500.0), (1.2, 0.0)], fn=lin)
-        # walks up, reaches for the door edge, and holds still (the door doesn't move)
-        self.rac[0].draw(f, x0 + enter, y0, s)
+        tug = (s // 2) % 2 if t > 1.2 else 0
+        self.rac[tug].draw(f, x0 + enter, y0 + (6 if tug else 0), s, rot=(-2 if tug else 1))
+        if t > 1.2 and tug:
+            d = ImageDraw.Draw(f)
+            for k in range(3):
+                ax = dx - 30 + k * 24
+                d.line([(ax, dy + 10), (ax + 6, dy + 26)], fill=BROWN + (255,), width=3)
 
 
 # =========================================================================== 8: phone
@@ -516,10 +522,10 @@ class S11(Scene):
 
     def draw_art(self, f, t, s):
         cx, cy = 1180, 560
-        sy = kf(t, [(2.0, 120.0), (3.5, 420.0)])
+        sy = kf(t, [(0.0, 120.0), (3.5, 420.0)], fn=lin)
         if t < 3.6:
             self.sun.draw(f, 1420, sy, s)
-        my = kf(t, [(4.5, 430.0), (6.0, 70.0)])
+        my = kf(t, [(4.5, 430.0), (7.5, 70.0)], fn=lin)
         if t >= 4.5:
             self.moon.draw(f, 1560, my, s)
         door = kf(t, [(4.3, 1.0), (5.3, 0.0)], fn=lin)
@@ -529,7 +535,7 @@ class S11(Scene):
         hx = kf(t, [(0.3, 1960.0), (2.6, rx + 40), (3.3, rx - 110)], fn=lin)
         if t < 3.4:
             hy = kf(t, [(2.6, ground - 242.0), (3.3, ry - 242.0)], fn=lin)
-            self.hen.draw(f, hx, hy, s)
+            self.hen.draw(f, hx, hy, s, rot=(3 if s % 2 else 0))
         chx = kf(t, [(0.9, 1960.0), (3.2, rx + 50), (3.8, rx - 70)], fn=lin)
         if t < 3.9:
             chy = kf(t, [(3.2, ground - 131.0), (3.8, ry - 131.0)], fn=lin)
