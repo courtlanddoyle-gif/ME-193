@@ -103,7 +103,7 @@ def make_cutout(art, margin=9, seed=0, shadow=(6, 8), shadow_blur=6, shadow_alph
 class Cutout:
     """A paper piece. Place it by where its art origin should land on the page."""
 
-    def __init__(self, art, seed=0, boil=True, margin=9, **kw):
+    def __init__(self, art, seed=0, boil=False, margin=9, **kw):
         self.sprite, self.anchor = make_cutout(art, margin=margin, seed=seed, **kw)
         self.seed = seed
         self.boil = boil

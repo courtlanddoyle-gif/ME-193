@@ -50,11 +50,17 @@ def render_scene(sid):
                            "-pix_fmt", "yuv420p", "-r", str(FPS), path], stdin=subprocess.PIPE)
     text_hashes = [set() for _ in sc.texts]
     clip_idx = []
+    art_hash, moving = None, []   # times when the illustration layer changes
     for fi in range(sc.nframes):
         t = fi / FPS
         im = sc.render(fi, check=True)
         rgb = im.convert("RGB")
         ff.stdin.write(rgb.tobytes())
+        if fi % 3 == 0:
+            h = hashlib.md5(sc._art.tobytes()).hexdigest()
+            if art_hash is not None and h != art_hash:
+                moving.append(round(t, 2))
+            art_hash = h
         a = np.asarray(rgb)
         for k, (tb, t0) in enumerate(sc.texts):
             if t >= t0 + sc.fade + 1e-6:
@@ -69,7 +75,7 @@ def render_scene(sid):
                      "on_screen": sc.dur - t0 - sc.fade, "need": min_read(tb.words),
                      "distinct_after_fade": len(text_hashes[k]),
                      "size": tb.size, "kind": tb.kind} for k, (tb, t0) in enumerate(sc.texts)],
-           "sfx": sc.sfx}
+           "sfx": sc.sfx, "art_changes": moving}
     if clip_idx:
         n = len(sc.clip)
         played = [i for i in clip_idx if 0 <= i < n]
@@ -302,7 +308,21 @@ def write_report(sb, timings, total, reps, sources, chap_files):
                      f"{el['on_screen']:.2f} s | {el['need']:.2f} s | {el['distinct_after_fade']} | "
                      f"{'none' if r['n_violations'] == 0 else r['n_violations']} |")
         ok &= r["n_violations"] == 0
-    L += ["", f"All text checks pass: **{ok}**", "", "## Footage", ""]
+    L += ["", f"All text checks pass: **{ok}**", "", "## When illustrations move",
+          "", "Art is pixel-identical between consecutive 10 fps steps except in these windows "
+          "(entrances and purposeful moves only):", ""]
+    for tm in timings:
+        ch = reps[tm.id]["art_changes"]
+        win = []
+        for t in ch:
+            if win and t - win[-1][1] <= 0.11:
+                win[-1][1] = t
+            else:
+                win.append([t, t])
+        still = tm.duration - sum(b - a + 0.1 for a, b in win)
+        L.append(f"- Scene {tm.id}: " + (", ".join(f"{a - 0.1:.1f}-{b:.1f} s" for a, b in win) or "no motion")
+                 + f"  (still {still:.1f} of {tm.duration:.1f} s)")
+    L += ["", "## Footage", ""]
     for tm in timings:
         c = reps[tm.id].get("clip")
         if c:
