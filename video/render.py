@@ -223,7 +223,10 @@ def write_srt(timings, path, offset=0.0, only=None):
                 t += d
     with open(path, "w") as f:
         for i, (a, b, txt) in enumerate(cues, 1):
-            f.write(f"{i}\n{fmt(max(a, 0))} --> {fmt(b + 0.15)}\n{wrap2(txt)}\n\n")
+            end = b + 0.15
+            if i < len(cues):
+                end = min(end, cues[i][0] - 0.02)   # never overlap the next caption
+            f.write(f"{i}\n{fmt(max(a, 0))} --> {fmt(end)}\n{wrap2(txt)}\n\n")
     return len(cues)
 
 
