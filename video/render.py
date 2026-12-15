@@ -25,7 +25,7 @@ from scipy import signal
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 from lib.plan import build_plan  # noqa: E402
-from lib.timeline import min_read  # noqa: E402
+from lib.timeline import min_read, sid_str  # noqa: E402
 
 BUILD = os.path.join(ROOT, "build")
 OUT = os.path.join(ROOT, "out")
@@ -43,7 +43,7 @@ def render_scene(sid):
     sb, timings, _ = build_plan()
     tm = next(t for t in timings if t.id == sid)
     sc = build_scene(tm)
-    path = os.path.join(BUILD, "scenes", f"scene_{sid:02d}.mp4")
+    path = os.path.join(BUILD, "scenes", f"scene_{sid_str(sid)}.mp4")
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "14",
                            "-tune", "animation", "-x264-params", "keyint=150:min-keyint=30",
@@ -148,7 +148,7 @@ def build_audio(timings, total, reports):
             i = int((tm.start + fc["start"]) * SR)
             bed[i:i + len(x)] += x[: len(bed) - i] * g
         for k, ts in enumerate(reports[tm.id]["sfx"]):
-            r = rustle(tm.id * 100 + k)
+            r = rustle(int(hashlib.md5(str(tm.id).encode()).hexdigest()[:6], 16) + k)
             i = int((tm.start + ts) * SR)
             bed[i:i + len(r)] += r[: len(bed) - i] * 10 ** (-34 / 20)
     mix = vo + bed
@@ -238,7 +238,7 @@ def main():
     print("1/6 narration + timeline", flush=True)
     sb, timings, total = build_plan()
     for tm in timings:
-        print(f"   scene {tm.id:2d}  {tm.duration:6.2f} s   narration {tm.vo['len']:5.2f} s ({tm.vo['source']})")
+        print(f"   scene {str(tm.id):>3}  {tm.duration:6.2f} s   narration {tm.vo['len']:5.2f} s ({tm.vo['source']})")
     print(f"   total {total:.2f} s", flush=True)
     if total > sb["video"]["max_total"]:
         print(f"!! WARNING: total {total:.2f} s is over {sb['video']['max_total']:.0f} s. Shorten a recording "
@@ -251,13 +251,13 @@ def main():
         reps = {}
         for r in pool.imap_unordered(render_scene, order):
             reps[r["id"]] = r
-            print(f"   scene {r['id']:2d} done ({r['frames']} frames)", flush=True)
+            print(f"   scene {str(r['id']):>3} done ({r['frames']} frames)", flush=True)
 
     print("3/6 joining scenes", flush=True)
     lst = os.path.join(BUILD, "scenes", "list.txt")
     with open(lst, "w") as f:
         for i in ids:
-            f.write(f"file 'scene_{i:02d}.mp4'\n")
+            f.write(f"file 'scene_{sid_str(i)}.mp4'\n")
     silent = os.path.join(BUILD, "video_silent.mp4")
     sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent])
 

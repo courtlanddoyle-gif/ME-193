@@ -1,6 +1,6 @@
 # Design video: Reliable Automatic Chicken Coop Door
 
-ME 74 Senior Capstone, Prototype 2. A 1:57 stop-motion video in the style of our
+ME 74 Senior Capstone, Prototype 2. A 1:57.5 stop-motion video in the style of our
 slides, built entirely from code.
 
 ## Re-render everything
@@ -33,7 +33,7 @@ reading time needs it.
 ## Use your own narration
 
 1. Read `vo/script.md` (one numbered line per scene, with target lengths).
-2. Save each take as `vo/scene_01.wav` ... `vo/scene_11.wav`.
+2. Save each take as `vo/scene_01.wav` ... `vo/scene_11.wav`, plus `vo/scene_08b.wav` for "Runs on its own".
 3. Run `python3 render.py`. Your recordings replace the scratch voice. Each one is
    levelled automatically. A scene that's too short for its take gets longer holds
    (the audio is never sped up). The new total is printed, with a warning if it

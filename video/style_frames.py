@@ -28,7 +28,7 @@ for tm in timings:
     if tm.id == 8:
         t = sc.t_tap + 0.15  # finger on the Open button
     fr = sc.render(int(t * 30)).convert("RGB")
-    p = os.path.join(OUT, f"style_scene{tm.id:02d}.png")
+    p = os.path.join(OUT, f"style_scene{tm.id}.png")
     fr.save(p)
     ref = Image.open(slide).convert("RGB")
     pair = Image.new("RGB", (1920 * 2 + 40, 1080 + 90), (255, 255, 255))
@@ -38,9 +38,9 @@ for tm in timings:
     f = ImageFont.truetype(os.path.join(ROOT, "fonts/Outfit-Medium.ttf"), 44)
     d.text((20, 20), "Slide 1 (reference)", font=f, fill=(0, 0, 0))
     d.text((1980, 20), f"Video, scene {tm.id} at {t:.1f} s", font=f, fill=(0, 0, 0))
-    pair.save(os.path.join(OUT, f"compare_scene{tm.id:02d}.png"))
+    pair.save(os.path.join(OUT, f"compare_scene{tm.id}.png"))
     print("wrote", p)
 print(f"total planned length {total:.2f} s")
 for tm in timings:
-    print(f"scene {tm.id:2d}: {tm.duration:6.2f} s  vo {tm.vo['len']:5.2f} s  ({tm.vo['source']})  "
+    print(f"scene {str(tm.id):>3}: {tm.duration:6.2f} s  vo {tm.vo['len']:5.2f} s  ({tm.vo['source']})  "
           + ", ".join(f"{k}={v:.1f}" for k, v in tm.reasons.items()))

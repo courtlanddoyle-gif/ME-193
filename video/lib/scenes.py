@@ -401,20 +401,37 @@ class S06(Scene):
 
 
 # =========================================================================== 8: phone
+class Phone:
+    """Phone cut-out holding a real screenshot (held still: the screenshot has words on it)."""
+
+    def __init__(self, asset, screen_h, center_x, crop=None, seed=801):
+        shot = Image.open(os.path.join(ROOT, asset)).convert("RGB")
+        if crop:
+            shot = shot.crop(crop)
+        self.sw = int(round(screen_h * shot.width / shot.height))
+        self.sh = screen_h
+        frame, (sx, sy), (pw, ph) = art.phone_frame(self.sw, screen_h, 1.0)
+        self.cut = Cutout(frame, seed=seed)
+        self.px, self.py = int(round(center_x - pw / 2)), int(round(1080 / 2 - ph / 2))
+        self.screen = (self.px + sx, self.py + sy)
+        self.shot = shot.resize((self.sw, screen_h), Image.LANCZOS)
+
+    def draw(self, f, step):
+        self.cut.draw(f, self.px, self.py, step)
+        f.paste(self.shot, (int(round(self.screen[0])), int(round(self.screen[1]))))
+
+
 class S08(Scene):
-    SCREEN_H = 740
-    BUTTONS = {"open": (0.765, 0.187), "close": (0.765, 0.311), "stop": (0.765, 0.438)}  # fractions of screen
+    SCREEN_H = 800
+    # button centres as fractions of the (cropped) screenshot
+    BUTTONS = {"open": (0.83, 0.288), "close": (0.83, 0.432), "stop": (0.83, 0.579)}
+    # crop above the door-position buttons (internal tuning, not shown); keeps manual control + status
+    CROP = (0, 0, 826, 1272)
 
     def setup(self):
-        shot = Image.open(os.path.join(ROOT, "assets/phone_control_page.png")).convert("RGB")
-        sw = int(round(self.SCREEN_H * shot.width / shot.height))
-        self.sw = sw
-        frame, (sx, sy), (pw, ph) = art.phone_frame(sw, self.SCREEN_H, 1.0)
-        # the phone is held still (it carries a real screenshot, which has words on it)
-        self.phone = Cutout(frame, seed=801, boil=False)
-        self.px, self.py = 1130, 1080 / 2 - ph / 2
-        self.screen = (self.px + sx, self.py + sy)
-        self.shot = shot.resize((sw, self.SCREEN_H), Image.LANCZOS)
+        self.ph = Phone("assets/phone_manual_and_status.png", self.SCREEN_H, 1438, crop=self.CROP)
+        self.sw = self.ph.sw
+        self.screen = self.ph.screen
         self.hand = Cutout(art.pointing_hand(1.15), seed=802)
         self.tip = (18 * 1.15, 62 * 1.15)
         self.chick = Cutout(art.chick(0.95), seed=803)
@@ -429,8 +446,7 @@ class S08(Scene):
     def draw_art(self, f, t, s):
         self.rooster.draw(f, 720, 610, s)
         self.chick.draw(f, 140, 790, s)
-        self.phone.draw(f, self.px, self.py, s)
-        f.paste(self.shot, (int(round(self.screen[0])), int(round(self.screen[1]))))
+        self.ph.draw(f, s)
         rest = (1960.0, 760.0)
         t0 = self.t_tap
         o, c, st = self.button_xy("open"), self.button_xy("close"), self.button_xy("stop")
@@ -525,7 +541,7 @@ class S11(Scene):
         sy = kf(t, [(0.0, 120.0), (3.5, 420.0)], fn=lin)
         if t < 3.6:
             self.sun.draw(f, 1420, sy, s)
-        my = kf(t, [(4.5, 430.0), (7.5, 70.0)], fn=lin)
+        my = kf(t, [(4.5, 430.0), (6.6, 70.0)], fn=lin)
         if t >= 4.5:
             self.moon.draw(f, 1560, my, s)
         door = kf(t, [(4.3, 1.0), (5.3, 0.0)], fn=lin)
@@ -542,7 +558,45 @@ class S11(Scene):
             self.chick.draw(f, chx, chy, s)
 
 
-SCENES = {1: S01, 2: S02, 3: S03, 4: S04, 5: S05, 6: S06, 7: S07, 8: S08, 9: S09, 10: S10, 11: S11}
+# =========================================================================== 8b: runs on its own
+class S08b(Scene):
+    """A day passes over the coop (sun steps along an arc, door opens after sunrise; sun sets,
+    moon rises, door closes after sunset), then a hard cut to the phone in automatic mode."""
+    ARC_C, ARC_RX, ARC_RY = (1480, 660), 370, 520
+
+    def setup(self):
+        self.coop = Coop(0.9, 850)
+        self.sun = Cutout(art2.sun(0.7), seed=853)
+        self.moon = Cutout(art2.moon(0.75), seed=854)
+        self.phone = Phone("assets/phone_automatic_mode.png", 800, 1438, seed=855)
+        self.t_phone = self.dur - float(self.cfg.get("phone_seconds", 5.0))
+        T = self.t_phone
+        self.k_sun = (0.3, T * 0.52)                   # sunrise -> sunset
+        self.k_open = (self.k_sun[0] + 0.9, self.k_sun[0] + 1.6)
+        self.k_moon = (T * 0.58, T * 0.82)
+        self.k_close = (T * 0.70, T * 0.78)
+        self.sfx = [0.3, self.k_open[0], self.k_close[0], T]
+
+    def draw_art(self, f, t, s):
+        if t >= self.t_phone:
+            self.phone.draw(f, s)
+            return
+        a0, a1 = self.k_sun
+        if a0 <= t <= a1:
+            u = (t - a0) / (a1 - a0)
+            ang = math.pi + u * math.pi            # left horizon -> top -> right horizon
+            cx = self.ARC_C[0] + self.ARC_RX * math.cos(ang)
+            cy = self.ARC_C[1] + self.ARC_RY * math.sin(ang)
+            self.sun.draw(f, cx - 91, cy - 91, s)
+        if t >= self.k_moon[0]:
+            my = kf(t, [(self.k_moon[0], 700.0), (self.k_moon[1], 110.0)])
+            self.moon.draw(f, 1735, my, s)
+        door = kf(t, [(self.k_open[0], 0.0), (self.k_open[1], 1.0), (self.k_close[0], 1.0), (self.k_close[1], 0.0)],
+                  fn=lin)
+        self.coop.draw(f, 1250, 600, s, door_open=door)
+
+
+SCENES = {1: S01, 2: S02, 3: S03, 4: S04, 5: S05, 6: S06, 7: S07, 8: S08, "8b": S08b, 9: S09, 10: S10, 11: S11}
 
 
 def build_scene(timing, lite=False):

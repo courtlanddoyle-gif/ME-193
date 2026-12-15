@@ -1,4 +1,5 @@
 """Storyboard -> concrete timeline (scene starts, narration timing, text cue times)."""
+import math
 import os
 import re
 
@@ -12,6 +13,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def load_storyboard(path=None):
     with open(path or os.path.join(ROOT, "storyboard.yaml")) as f:
         return yaml.safe_load(f)
+
+
+def sid_str(sid):
+    """Scene id for file names: 8 -> '08', '8b' -> '08b'."""
+    s = str(sid)
+    m = re.match(r"(\d+)(.*)", s)
+    return m.group(1).zfill(2) + m.group(2) if m else s
 
 
 def min_read(words):
@@ -45,12 +53,12 @@ class SceneTiming:
         self.vo = vo_info
         sents = cfg["narration"]
         self.sentences = [(s, self.vo_start + a, self.vo_start + b) for s, (a, b) in zip(sents, vo_info["sentences"])]
-        need = self.vo_start + vo_info["len"] + video_cfg.get("scene_tail", 0.6)
+        need = self.vo_start + vo_info["len"] + cfg.get("tail", video_cfg.get("scene_tail", 0.6))
         self.reasons = {"narration": need}
         dur = max(cfg.get("min_duration", 0), need)
         if "footage" in cfg:
             # clip length + start offset + a short hold on the last frame
-            self.reasons["footage"] = cfg["footage"]["start"] + cfg["footage"]["_len"] + 0.25
+            self.reasons["footage"] = cfg["footage"]["start"] + cfg["footage"]["_len"] + cfg["footage"].get("hold", 0.25)
             dur = max(dur, self.reasons["footage"])
         # text cue times
         self.text_times = []
@@ -70,7 +78,8 @@ class SceneTiming:
                 if req > dur:
                     self.reasons[f"read:{el['lines'][0][:20]}"] = req
                     dur = req
-        self.duration = round(dur * 30) / 30.0
+        # round UP to a whole frame so no text ends up a fraction of a frame short
+        self.duration = math.ceil(dur * 30 - 1e-6) / 30.0
         for i, el in enumerate(cfg.get("text", [])):
             if self.text_times[i] is None:
                 fe = float(el.get("from_end", 3.0))

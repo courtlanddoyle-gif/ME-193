@@ -7,13 +7,13 @@ import subprocess
 import numpy as np
 import soundfile as sf
 
-from .timeline import ROOT, sentence_spans_from_text, speech_bounds
+from .timeline import ROOT, sentence_spans_from_text, sid_str, speech_bounds
 
 SR = 48000
 MODEL = os.path.join(ROOT, "tts", "en_US-ryan-high.onnx")
 SCRATCH_DIR = os.path.join(ROOT, "vo", "scratch")
 LENGTH_SCALE = 1.12   # slightly slower than the model default, about 2.5 words/s
-SENTENCE_GAP = 0.35
+SENTENCE_GAP = 0.22
 
 
 def _tts_sentence(text, out):
@@ -38,7 +38,7 @@ def scratch_scene(scene):
     os.makedirs(SCRATCH_DIR, exist_ok=True)
     sid = scene["id"]
     key = hashlib.sha1(json.dumps([scene["narration"], LENGTH_SCALE, SENTENCE_GAP]).encode()).hexdigest()[:10]
-    wav = os.path.join(SCRATCH_DIR, f"scene_{sid:02d}.wav")
+    wav = os.path.join(SCRATCH_DIR, f"scene_{sid_str(sid)}.wav")
     meta = wav + ".json"
     if os.path.exists(meta):
         m = json.load(open(meta))
@@ -46,7 +46,7 @@ def scratch_scene(scene):
             return m["info"]
     parts, spans, t = [], [], 0.0
     for i, s in enumerate(scene["narration"]):
-        p = os.path.join(SCRATCH_DIR, f"_s{sid:02d}_{i}.wav")
+        p = os.path.join(SCRATCH_DIR, f"_s{sid_str(sid)}_{i}.wav")
         _tts_sentence(s, p)
         x, sr = sf.read(p)
         os.remove(p)
@@ -66,7 +66,7 @@ def scratch_scene(scene):
 
 
 def recorded_scene(scene):
-    wav = os.path.join(ROOT, "vo", f"scene_{scene['id']:02d}.wav")
+    wav = os.path.join(ROOT, "vo", f"scene_{sid_str(scene['id'])}.wav")
     if not os.path.exists(wav):
         return None
     on, off, total = speech_bounds(wav)

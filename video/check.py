@@ -20,6 +20,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 from lib.plan import build_plan  # noqa: E402
+from lib.timeline import sid_str  # noqa: E402
 
 OUT = os.path.join(ROOT, "out")
 FINAL = os.path.join(OUT, "prototype2_video.mp4")
@@ -55,8 +56,8 @@ def main():
     rows = []
     for tm in timings:
         t_mid = tm.start + tm.duration * 0.75
-        Image.fromarray(frame_at(t_mid)).save(os.path.join(OUT, "review", f"final_scene_{tm.id:02d}.png"))
-        rep = json.load(open(os.path.join(ROOT, "build", "scenes", f"scene_{tm.id:02d}.mp4.json")))
+        Image.fromarray(frame_at(t_mid)).save(os.path.join(OUT, "review", f"final_scene_{sid_str(tm.id)}.png"))
+        rep = json.load(open(os.path.join(ROOT, "build", "scenes", f"scene_{sid_str(tm.id)}.mp4.json")))
         for el in rep["text"]:
             t0 = tm.start + el["t_in"] + 0.35
             t1 = tm.start + tm.duration - 0.1
