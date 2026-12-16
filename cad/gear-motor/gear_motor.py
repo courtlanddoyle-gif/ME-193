@@ -18,7 +18,8 @@ import cadquery as cq
 OUT = Path(__file__).parent
 
 # ---------------- from the drawing ----------------
-GB_SQ = 60.0                 # gearbox 60 x 60
+GB_SQ = 60.0                 # gearbox front flange 60 x 60
+GB_ROUND_D = 60.0            # round gearbox housing behind the flange (Ø60)
 HOLE_SQ = 50.0               # 4-M4 on 50 x 50
 SHAFT_D = 8.0
 SHAFT_EXT = 26.0             # gearbox face to shaft tip (includes boss)
@@ -36,16 +37,20 @@ TORQUE = {5: 60, 10: 50, 20: 37, 30: 33, 60: 17.5, 100: 11.4,
 
 # ---------------- ASSUMED ----------------
 GB_CORNER_R = 3.0
+GB_FLANGE_T = 5.0            # square flange thickness (photo: "only a few mm")
 M4_TAP = 3.3                 # tap drill for M4 holes
 M4_DEPTH = 8.0
 ASSY_SCREW_R = 26.0          # Phillips screws on the gearbox face (cosmetic)
 COLLAR_D, COLLAR_LEN = 44.0, 3.0   # adapter ring between gearbox and motor
 END_BOSS_D, END_BOSS_H = 12.0, 3.0  # rear bearing boss on motor end cap
 BR_T = 3.0                   # bracket thickness (steel)
-BR_BASE_LEN = 45.0           # bracket base, extends under the gearbox / motor
+BR_DROP = 10.0               # bracket face extends this far below the gearbox before the bend
+BR_BASE_LEN = 55.0           # bracket base, extends back under the gearbox / motor
+BR_CORNER_R = 4.0
+BR_RING_R, BR_RING_D = 19.0, 5.0   # 8 extra holes in pairs around the centre (photo)
 BR_CENTRE_HOLE = 25.0        # clears the Ø24 boss
 BR_HOLE = 4.5                # M4 clearance
-BR_SLOT = (5.5, 12.0)        # base mounting slots (width, length)
+BR_SLOT = (5.5, 20.0)        # base mounting slots (width, length), run front-to-back
 SCREW_LEN = 8.0              # M4 x 8 button-head screws
 
 
@@ -55,12 +60,16 @@ def zcyl(d, z0, h):
 
 
 def make_gearbox(L):
-    gb = (cq.Workplane("XY").workplane(offset=-L)
-          .rect(GB_SQ, GB_SQ).extrude(L)
-          .edges("|Z").fillet(GB_CORNER_R))
-    # four M4 tapped holes (modelled at tap drill size) in the front face
+    flange = (cq.Workplane("XY").workplane(offset=-GB_FLANGE_T)
+              .rect(GB_SQ, GB_SQ).extrude(GB_FLANGE_T)
+              .edges("|Z").fillet(GB_CORNER_R))
+    housing = zcyl(GB_ROUND_D, -GB_FLANGE_T + 0.01, -(L - GB_FLANGE_T + 0.01))
+    housing = housing.faces("<Z").edges().fillet(1.0)
+    gb = flange.union(housing)
+    # four M4 tapped holes (modelled at tap drill size) through the square flange corners
     pts = [(x, y) for x in (-HOLE_SQ / 2, HOLE_SQ / 2) for y in (-HOLE_SQ / 2, HOLE_SQ / 2)]
-    gb = gb.cut(cq.Workplane("XY").pushPoints(pts).circle(M4_TAP / 2).extrude(-M4_DEPTH))
+    gb = gb.cut(cq.Workplane("XY").workplane(offset=1).pushPoints(pts)
+                .circle(M4_TAP / 2).extrude(-(GB_FLANGE_T + 2)))
     # cosmetic assembly screw heads on the cross
     for x, y in [(ASSY_SCREW_R, 0), (-ASSY_SCREW_R, 0), (0, ASSY_SCREW_R), (0, -ASSY_SCREW_R)]:
         gb = gb.cut(cq.Workplane("XY").center(x, y).circle(2.5).extrude(-0.6))
@@ -97,20 +106,31 @@ def make_motor(L):
 
 
 def make_bracket():
-    """L bracket: vertical plate on the gearbox face, base under the gearbox."""
-    y_bot = -GB_SQ / 2 - BR_T
-    plate = (cq.Workplane("XY").center(0, -BR_T / 2).rect(GB_SQ, GB_SQ + BR_T).extrude(BR_T))
-    base = cq.Workplane("XY").box(GB_SQ, BR_T, BR_BASE_LEN + BR_T, centered=(True, False, False)) \
-        .translate((0, y_bot, -BR_BASE_LEN))
+    """L bracket: vertical plate on the gearbox face, dropping BR_DROP below the
+    gearbox, then bending back into a base that runs under the gearbox and motor."""
+    y_bot = -GB_SQ / 2 - BR_DROP - BR_T          # underside of the base
+    y_top = GB_SQ / 2
+    plate_h = y_top - y_bot
+    plate = (cq.Workplane("XY").center(0, (y_top + y_bot) / 2).rect(GB_SQ, plate_h).extrude(BR_T)
+             .edges("|Z and >Y").fillet(BR_CORNER_R))
+    base = (cq.Workplane("XY").box(GB_SQ, BR_T, BR_BASE_LEN + BR_T, centered=(True, False, False))
+            .translate((0, y_bot, -BR_BASE_LEN))
+            .edges("|Y and <Z").fillet(BR_CORNER_R))
     br = plate.union(base)
+    br = br.edges(cq.selectors.NearestToPointSelector((0, y_bot, BR_T))).fillet(BR_T)  # outside of bend
     br = br.cut(zcyl(BR_CENTRE_HOLE, -1, BR_T + 2))
     pts = [(x, y) for x in (-HOLE_SQ / 2, HOLE_SQ / 2) for y in (-HOLE_SQ / 2, HOLE_SQ / 2)]
     br = br.cut(cq.Workplane("XY").workplane(offset=-1).pushPoints(pts)
                 .circle(BR_HOLE / 2).extrude(BR_T + 2))
+    import math
+    ring = [(BR_RING_R * math.cos(math.radians(a + d)), BR_RING_R * math.sin(math.radians(a + d)))
+            for a in (0, 90, 180, 270) for d in (-20, 20)]
+    br = br.cut(cq.Workplane("XY").workplane(offset=-1).pushPoints(ring)
+                .circle(BR_RING_D / 2).extrude(BR_T + 2))
     w, l = BR_SLOT
     for x in (-18, 18):
         slot = (cq.Workplane("XZ").workplane(offset=-y_bot + 1)
-                .center(x, BR_BASE_LEN / 2).slot2D(l, w, angle=90).extrude(BR_T + 2))
+                .center(x, BR_BASE_LEN / 2 + 2).slot2D(l, w, angle=90).extrude(BR_T + 2))
         br = br.cut(slot)
     return br
 
