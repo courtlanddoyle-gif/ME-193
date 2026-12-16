@@ -9,7 +9,7 @@ at Z = 0, the shaft points +Z, and the shaft centre is at X = Y = 0. The D-flat 
 - separate STEP files for `gearbox`, `motor`, `bracket` and `M4x8_screw`
 - `60GB-775F-60_assembly.stl`
 
-![preview](preview.png)
+![preview](preview.png) ![bracket](bracket_preview.png)
 
 Specs (60 RPM version): 12 V, 60 RPM no-load / 48 RPM rated, 17.5 kg·cm rated torque, 2.5 A rated current.
 
@@ -24,8 +24,9 @@ Specs (60 RPM version): 12 V, 60 RPM no-load / 48 RPM rated, 17.5 kg·cm rated t
 - Square flange thickness 5 mm (from the product photo)
 - **Bracket: shape from the product photo, sizes estimated.** It's a 3 mm steel L bracket. The face is 60 wide and
   drops 10 mm below the gearbox before the bend. It has a Ø25 centre hole, Ø4.5 screw holes on 50 × 50, and
-  8 × Ø5 holes in pairs on a Ø38 circle. The 55 mm base runs back under the gearbox and motor, with two 5.5 × 20
-  front-to-back slots at ±18 mm. **Measure the real bracket** and edit the `BR_*` constants.
+  8 × Ø5 holes in pairs on a Ø38 circle. The 79 mm base (about 3/4 of the 105 mm gearbox + motor length) runs back
+  under the gearbox and motor. It has four 5.5 × 20 front-to-back slots, a front and a rear one on each side
+  at X = ±18, centred at Z = −20 and −60. **Measure the real bracket** and edit the `BR_*` constants.
 - Gearbox corner radius 3, the cosmetic screw heads on the face, the motor collar Ø44 × 3, the rear bearing boss,
   vents and terminals
 - M4 tapped holes have no modelled thread. Add Cosmetic Threads in SolidWorks if you need them on a drawing.

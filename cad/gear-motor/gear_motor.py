@@ -45,12 +45,14 @@ COLLAR_D, COLLAR_LEN = 44.0, 3.0   # adapter ring between gearbox and motor
 END_BOSS_D, END_BOSS_H = 12.0, 3.0  # rear bearing boss on motor end cap
 BR_T = 3.0                   # bracket thickness (steel)
 BR_DROP = 10.0               # bracket face extends this far below the gearbox before the bend
-BR_BASE_LEN = 55.0           # bracket base, extends back under the gearbox / motor
+BR_BASE_LEN = 79.0           # bracket base: ~3/4 of gearbox + motor length (36 + 69 = 105)
 BR_CORNER_R = 4.0
 BR_RING_R, BR_RING_D = 19.0, 5.0   # 8 extra holes in pairs around the centre (photo)
 BR_CENTRE_HOLE = 25.0        # clears the Ø24 boss
 BR_HOLE = 4.5                # M4 clearance
 BR_SLOT = (5.5, 20.0)        # base mounting slots (width, length), run front-to-back
+BR_SLOT_X = 18.0             # slots at +/- this X
+BR_SLOT_Z = (-20.0, -60.0)   # slot centres along the base: one front, one rear on each side
 SCREW_LEN = 8.0              # M4 x 8 button-head screws
 
 
@@ -128,10 +130,13 @@ def make_bracket():
     br = br.cut(cq.Workplane("XY").workplane(offset=-1).pushPoints(ring)
                 .circle(BR_RING_D / 2).extrude(BR_T + 2))
     w, l = BR_SLOT
-    for x in (-18, 18):
-        slot = (cq.Workplane("XZ").workplane(offset=-y_bot + 1)
-                .center(x, BR_BASE_LEN / 2 + 2).slot2D(l, w, angle=90).extrude(BR_T + 2))
-        br = br.cut(slot)
+    for x in (-BR_SLOT_X, BR_SLOT_X):
+        for zc in BR_SLOT_Z:
+            slot = (cq.Workplane("XY").box(w, BR_T + 2, l - w).translate((x, y_bot + BR_T / 2, zc))
+                    .union(cq.Workplane("XZ").workplane(offset=-(y_bot - 1))
+                           .pushPoints([(x, zc - (l - w) / 2), (x, zc + (l - w) / 2)])
+                           .circle(w / 2).extrude(-(BR_T + 2))))
+            br = br.cut(slot)
     return br
 
 
