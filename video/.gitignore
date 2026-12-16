@@ -6,3 +6,6 @@ vo/scratch/
 clips/
 sources/
 __pycache__/
+
+# Narration WAVs (cloned or recorded voice) stay local: the repo is public
+vo/scene_*.wav
