@@ -6,3 +6,6 @@ board_secrets.py
 __pycache__/
 *.pyc
 .DS_Store
+
+# downloaded vendor CAD (re-fetched by scripts)
+cad/*/_vendor/
