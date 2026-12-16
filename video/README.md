@@ -1,6 +1,6 @@
 # Design video: Reliable Automatic Chicken Coop Door
 
-ME 74 Senior Capstone, Prototype 2. A 1:57.5 stop-motion video in the style of our
+ME 74 Senior Capstone, Prototype 2. A 1:56 stop-motion video in the style of our
 slides, built entirely from code.
 
 ## Re-render everything
@@ -41,6 +41,26 @@ reading time needs it.
 
 If a scene has no recording, the scratch text-to-speech voice (Piper,
 `tts/en_US-ryan-high.onnx`) is used for it.
+
+### Narration cloned from a sample of your voice
+
+`voice_clone/` makes the `vo/scene_XX.wav` files in your own voice from about 2 minutes
+of your past narration, using Chatterbox (Resemble AI, MIT license), which runs locally
+on the CPU. Chatterbox puts an inaudible watermark in its output that marks it as
+AI-generated. Steps (Python 3.11 env with `chatterbox-tts`, `librosa`, `setuptools<81`;
+a second env with `faster-whisper`, `scipy`, `pyyaml` for scoring):
+
+1. Cut about 12 s of clean speech to `build/voice_clone/ref.wav` (24 kHz mono), and keep
+   the whole sample as `build/voice_clone/vref/full.wav` for scoring.
+2. `python voice_clone/clone.py build/voice_clone/ref.wav build/voice_clone/takes 0`, then the same with `1`
+   (two takes of every sentence; about 20 min on 4 cores).
+3. `python voice_clone/sim.py` (likeness to held-out parts of your sample) and
+   `python voice_clone/score.py` (Whisper transcript vs the script).
+4. `python voice_clone/assemble.py 0.30` picks the best take per sentence, trims it, and
+   writes `vo/scene_XX.wav` with 0.3 s between sentences. Then run `python3 render.py`.
+
+Your source audio and the cloned WAVs are not committed (the repo is public). A line you
+record yourself as `vo/scene_XX.wav` replaces the cloned one for that scene.
 
 ## Setup (once)
 
