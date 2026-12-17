@@ -28,11 +28,11 @@ import gear_motor as gm
 
 # ---------------- plate ----------------
 PLATE_T = 3.175                    # 1/8" aluminium sheet (5052-H32 suggested)
-PLATE_X = (-88.0, 47.0)            # plate extent along the box width (box coords, Z-up)
-PLATE_Y = (-6.0, 62.0)             # plate extent front-to-back (+Y = hinge side)
+PLATE_X = (-91.0, 91.0)            # full floor: inside of walls at boss-top height is +/-92.25
+PLATE_Y = (-67.5, 67.5)            # full floor: inside of walls at boss-top height is +/-68.7
 PLATE_CORNER_R = 5.0
-# enclosure floor bosses it screws to (Ø3.5 pilot holes, see ptr28483.FLOOR_HOLES)
-SCREW_BOSSES = [(-80, 52.5), (-40, 52.5), (0, 52.5), (40, 52.5), (-80, 0)]
+# every enclosure floor mounting boss (12 x Ø3.5 pilot holes, ptr28483.FLOOR_HOLES)
+SCREW_BOSSES = list(box.FLOOR_HOLES)
 SCREW_CLEAR_D = 4.3                # M4 / #8 clearance; use M4 thread-forming (plastic) screws
 # motor position
 GB_FACE_X = -44.0                  # gearbox front face, box x. Leaves ~22 mm from the shaft tip to the left

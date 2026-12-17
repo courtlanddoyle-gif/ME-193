@@ -1,6 +1,6 @@
 # Motor box adapter plate (1/8" aluminium)
 
-A flat aluminium plate that screws onto the motor box's moulded floor bosses. The 60GB-775F gear motor's
+A flat aluminium plate that covers the whole floor of the motor box and screws onto all 12 moulded floor bosses. The 60GB-775F gear motor's
 L-bracket bolts onto the plate. **The plate slots run across the box (front to back), perpendicular to the bracket
 slots, which run along the motor axis.** Each bolt passes where two slots cross, so the motor can slide about
 ±7 mm in both directions before you tighten it.
@@ -21,9 +21,11 @@ Open your `motor_box` assembly → **Insert Component** → pick the STEP → cl
 It lands in the right place, origin to origin. Do the plate first, then the placed motor. Fix them or mate as you like.
 
 ## Plate
-- 135 × 68 mm, 0.125" (3.175 mm) aluminium sheet (5052-H32 bends and machines well; 6061 is fine too), R5 corners
-- **5 × Ø4.3 holes** on the enclosure floor bosses at (−80, 52.5), (−40, 52.5), (0, 52.5), (40, 52.5) and (−80, 0)
-  (box-floor coordinates in mm, +Y toward the hinges). Use **M4 × 8 thread-forming screws for plastic** (or #8 × 5/16" Plastite)
+- **182 × 135 mm**, which covers the whole floor with about 1 mm clearance to the walls (checked against the tapered walls and corner radii).
+  0.125" (3.175 mm) aluminium sheet (5052-H32 bends and machines well; 6061 is fine too), R5 corners.
+- **12 × Ø4.3 holes, one on every floor mounting boss**: X = −80, −40, 0, 40, 80 at Y = ±52.5, plus (±80, 0)
+  (box-floor coordinates in mm, +Y toward the hinges, box centre = 0,0). The 8 smaller bosses near the ends
+  (for the external mounting holes) have no hole on top, so the plate just rests on them. Use **M4 × 8 thread-forming screws for plastic** (or #8 × 5/16" Plastite)
   into the bosses' Ø3.5 pilot holes. The plate rests on the boss tops, 5 mm above the floor.
 - **4 × 5.5 × 20 mm slots** for M5, centred at (−24, 15), (−24, 51), (16, 15) and (16, 51), running front to back
 - The plate's underside clears the floor by 5 mm (the boss height)
