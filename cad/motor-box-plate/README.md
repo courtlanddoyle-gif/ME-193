@@ -1,6 +1,6 @@
 # Motor box adapter plate (1/8" aluminium)
 
-A flat aluminium plate that covers the whole floor of the motor box and screws onto all 12 moulded floor bosses. The 60GB-775F gear motor's
+A flat aluminium plate that covers the whole floor of the motor box and screws onto 9 of its 12 moulded floor bosses (the 3 under the motor are left empty). The 60GB-775F gear motor's
 L-bracket bolts onto the plate. **The plate slots run across the box (front to back), perpendicular to the bracket
 slots, which run along the motor axis.** Each bolt passes where two slots cross, so the motor can slide about
 ±7 mm in both directions before you tighten it.
@@ -18,7 +18,7 @@ slots, which run along the motor axis.** Each bolt passes where two slots cross,
 ![plate](plate_top_view.png)
 
 ## Putting it into your motor box assembly
-Both STEPs use the **motor box's coordinates** (Y up, feet on Y = 0, latches +Z, hinges −Z, centred on X = Z = 0).
+The placed STEPs use the **motor box's coordinates** (Y up, feet on Y = 0, latches +Z, hinges −Z, centred on X = Z = 0).
 Open your `motor_box` assembly → **Insert Component** → pick the STEP → click the green ✔ **without clicking in the view**.
 It lands in the right place, origin to origin. Do the plate first, then the placed motor, then the fasteners. Fix them or mate as you like.
 
