@@ -33,7 +33,7 @@ PLATE_Y = (-67.5, 67.5)            # full floor: inside of walls at boss-top hei
 PLATE_CORNER_R = 5.0
 # every enclosure floor mounting boss (12 x Ø3.5 pilot holes, ptr28483.FLOOR_HOLES)
 SCREW_BOSSES = list(box.FLOOR_HOLES)
-SCREW_CLEAR_D = 4.3                # M4 / #8 clearance; use M4 thread-forming (plastic) screws
+SCREW_CLEAR_D = 4.3                # #8 wood screw clearance
 # motor position
 GB_FACE_X = -44.0                  # gearbox front face, box x. Leaves ~22 mm from the shaft tip to the left
                                    # wall for the shaft coupler (as in the photo) and puts the plate slots
@@ -58,6 +58,19 @@ Z_UP_TO_Y_UP = cq.Location(cq.Vector(), cq.Vector(1, 0, 0), -90)   # (x,y,z) -> 
 def motor_to_box(x, z):
     """Point on the bracket base (motor frame X, Z) -> box (x, y)."""
     return GB_FACE_X - z, MOTOR_Y - x
+
+
+def holes_under_motor():
+    """Plate holes covered by the motor / bracket in top view (no screws go in these)."""
+    x0, x1 = GB_FACE_X - gm.SHAFT_EXT, GB_FACE_X + gm.GB_LEN[60] + gm.MOTOR_LEN + 5   # shaft tip (-x) .. motor end (+x)
+    y0, y1 = MOTOR_Y - gm.GB_SQ / 2, MOTOR_Y + gm.GB_SQ / 2
+    lo_x, hi_x = min(x0, x1), max(x0, x1)
+    return [(x, y) for x, y in SCREW_BOSSES if lo_x <= x <= hi_x and y0 <= y <= y1]
+
+
+def screwed_holes():
+    covered = holes_under_motor()
+    return [h for h in SCREW_BOSSES if h not in covered]
 
 
 def bracket_slot_centres():
