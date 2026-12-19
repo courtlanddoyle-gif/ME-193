@@ -33,7 +33,7 @@ ELEC = [
     ("Lever wire connector, 3-port (battery box)", "221-413", "DigiKey", 2, 0.90, 1),
     ("Hook-up wire, 16 AWG stranded, red, 25 ft", "\u2014", "DigiKey", 1, 8.00, 1),
     ("Hook-up wire, 16 AWG stranded, black, 25 ft", "\u2014", "DigiKey", 1, 8.00, 1),
-    ("Hook-up wire spool set, 22 AWG solid, 6 \u00d7 25 ft", "1311", "Adafruit", 1, 15.95, 0),
+    ("Hook-up wire, 22 AWG solid (logic wiring)", "\u2014", "Shop stock", 1, 0.00, 0),
     ("Heat-shrink tubing assortment", "\u2014", "DigiKey", 1, 10.00, 1),
 ]
 MECH = [
@@ -43,8 +43,8 @@ MECH = [
     ("Drawer slides, stainless (vertical door guides), pair", "13875A12", "McMaster-Carr", 1, 40.62, 0),
     ("Winch drive (drawings ME-74-004, -014 to -019)", None),
     ("Acetal (Delrin) rod, 2 in dia. (winch drum sections)", "\u2014", "McMaster-Carr", 1, 30.00, 1),
-    ("304 stainless steel sheet (custom brackets and plates)", "8983K117", "McMaster-Carr", 1, 11.69, 0),
-    ("304 stainless steel sheet (custom brackets and plates)", "8983K147", "McMaster-Carr", 1, 28.50, 0),
+    ("304 stainless steel sheet (winch drum plates and brackets)", "8983K117", "McMaster-Carr", 1, 11.69, 0),
+    ("304 stainless steel sheet (winch drum plates and brackets)", "8983K147", "McMaster-Carr", 1, 28.50, 0),
     ("304 stainless steel rod, 3/4 in (motor shaft coupler)", "89325K17", "McMaster-Carr", 1, 14.87, 0),
     ("304 stainless steel shaft, 3/8 in \u00d7 6 in (intermediate shaft)", "89535K87", "McMaster-Carr", 1, 3.43, 0),
     ("Lip seal, 3/8 in shaft (enclosure shaft exit)", "9562K42", "McMaster-Carr", 2, 3.80, 0),
