@@ -1,4 +1,4 @@
-"""AP-001  Motor box adapter plate."""
+"""ME-193-019  Motor box adapter plate."""
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -13,17 +13,18 @@ X0, Y0 = mp.PLATE_X[0], mp.PLATE_Y[0]           # datum: lower-left corner in th
 W, H = mp.PLATE_X[1] - X0, mp.PLATE_Y[1] - Y0
 SC = 0.5
 
-s = D.Sheet("Motor Box Adapter Plate", "AP-001", "1:2", "STAINLESS STEEL, 0.125 SHEET",
+s = D.Sheet("Motor Box Adapter Plate", "ME-193-019", "1:2", "304 STAINLESS STEEL, 0.125 SHEET",
+            weight=D.weight_txt(mp.make_plate().val(), D.DENS["ss304"]),
             notes=["ORDINATE DIMENSIONS FROM LOWER-LEFT\nCORNER OF TOP VIEW (DATUM 0,0).",
                    "12X HOLES: CLEARANCE FOR #8 WOOD SCREWS\nINTO ENCLOSURE FLOOR BOSSES.",
                    "4X SLOTS: FOR M5 BOLTS FROM MOTOR\nBRACKET. PERPENDICULAR TO BRACKET SLOTS.",
                    "BREAK ALL SHARP EDGES. DEBURR."])
 
-top = D.View(s, plate, "top", SC, origin=(1.55, 4.5), anchor=(X0, Y0), hidden=False, label="TOP")
+top = D.View(s, plate, "top", SC, origin=(1.55, 4.5), anchor=(X0, Y0), hidden=False)
 y_thk = plate.BoundingBox().ymin
-front = D.View(s, plate, "front", SC, origin=(1.55, 3.55), anchor=(X0, y_thk), hidden=False, label="FRONT")
-right = D.View(s, plate, "right", SC, origin=(5.95, 3.55), anchor=(Y0, y_thk), hidden=False, label="RIGHT")
-iso = D.View(s, plate, "iso", SC, origin=(8.35, 6.15), anchor="center", hidden=False, label="ISOMETRIC")
+front = D.View(s, plate, "front", SC, origin=(1.55, 3.55), anchor=(X0, y_thk), hidden=False)
+right = D.View(s, plate, "right", SC, origin=(5.95, 3.55), anchor=(Y0, y_thk), hidden=False)
+iso = D.View(s, plate, "iso", SC, origin=(8.35, 6.15), anchor="center", hidden=False)
 
 P = lambda x, y: top.P([(x, y)])[0]                                   # noqa: E731
 r_h = mp.SCREW_CLEAR_D / 2
@@ -64,20 +65,20 @@ D.ordinate(s, feats, "y", right_x + 0.42, +1)
 hx, hy = holes[-1] if False else (40, -52.5)
 c = P(hx, hy)
 r = r_h * SC / IN
-D.leader(s, c + np.array([r * 0.7, -r * 0.7]), c + np.array([0.35, -0.38]), f"12X \u00d8{mp.SCREW_CLEAR_D/IN:.3f} THRU")
+D.leader(s, c + np.array([r * 0.7, -r * 0.7]), c + np.array([0.35, -0.38]), f"12X \u00d8{D.fmt(mp.SCREW_CLEAR_D/IN)} THRU")
 sx, sy = (16, 15)
 c = P(sx + mp.SLOT_W / 2, sy - 4)
 D.leader(s, c, c + np.array([0.45, -0.55]),
-         f"4X SLOT {mp.SLOT_W/IN:.3f} WIDE\nX {mp.SLOT_LEN/IN:.3f} LONG, THRU")
+         f"4X SLOT {D.fmt(mp.SLOT_W/IN)} WIDE\nX {D.fmt(mp.SLOT_LEN/IN)} LONG, THRU")
 cx, cy = mp.PLATE_X[0], mp.PLATE_Y[0]
 cr = mp.PLATE_CORNER_R
 c = P(cx + cr - cr * 0.707, cy + cr - cr * 0.707)
-D.leader(s, c, c + np.array([0.2, -0.3]), f"4X R{cr/IN:.3f}")
+D.leader(s, c, c + np.array([0.2, -0.3]), f"4X R{D.fmt(cr/IN)}")
 
 # thickness on the front view
 fb = front.bbox()
-D.dim_linear(s, (fb[0], fb[1]), (fb[0], fb[3]), -0.3, f"{mp.PLATE_T/IN:.3f}", horizontal=False, text_side="left")
+D.dim_linear(s, (fb[0], fb[1]), (fb[0], fb[3]), -0.3, D.fmt(mp.PLATE_T/IN), horizontal=False, text_side="left")
 
-out = HERE / "AP-001_motor_box_adapter_plate"
+out = HERE / "pdf" / "ME-193-019_motor_box_adapter_plate"
 s.save(str(out) + ".pdf", str(out) + ".png")
 print("saved", out)

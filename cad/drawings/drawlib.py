@@ -25,10 +25,19 @@ from OCP.TopoDS import TopoDS  # noqa: E402
 
 MM = 1 / 25.4
 TEAM = "RELIABLE AUTOMATIC\nCHICKEN COOP DOOR"
-DRAFTERS = "Courtland"           # edit: drafter shown in the DRAWN box
+DRAFTERS = "Courtland"           # default name in the DRAWN box
+# who designed each part (shown in the DRAWN box), by drawing number
+DESIGNERS = {}
 DATE = datetime.date.today().strftime("%m/%d/%y")
 REV = "P2"                      # Prototype 2
-FONT = "DejaVu Sans"
+from matplotlib import font_manager as _fm  # noqa: E402
+for _p in ("/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreadventor-regular.otf",
+           "/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreadventor-bold.otf"):
+    try:
+        _fm.fontManager.addfont(_p)
+    except Exception:
+        pass
+FONT = "TeX Gyre Adventor"      # free metric clone of ITC Avant Garde Gothic, close to Century Gothic
 LW_VIS, LW_HID, LW_THIN = 0.7, 0.45, 0.35
 TXT = 8.5                       # dimension text size (pt) ~ 0.12 in
 plt.rcParams["font.family"] = FONT
@@ -45,7 +54,8 @@ VIEWS = {
 # ------------------------------------------------------------------------------------------------
 class Sheet:
     def __init__(self, title, dwg_no, scale_txt, material, finish="AS FABRICATED", sheet="1 OF 1",
-                 notes=None, weight=""):
+                 notes=None, weight="", drawn=None):
+        self.drawn = drawn or DESIGNERS.get(dwg_no, DRAFTERS)
         self.fig = plt.figure(figsize=(11, 8.5))
         self.ax = self.fig.add_axes([0, 0, 1, 1])
         self.ax.set_xlim(0, 11)
@@ -145,7 +155,7 @@ class Sheet:
         for i, lab in enumerate(labels):
             if lab:
                 self.text(c3 + 0.04, nrows[i] - 0.09, lab, size=4.8, ha="left")
-        self.text((cn + cd) / 2, nrows[1] - 0.09, DRAFTERS, size=4.4)
+        self.text((cn + cd) / 2, nrows[1] - 0.09, self.drawn, size=4.4 if len(self.drawn) < 12 else 3.4)
         self.text((cd + c4) / 2, nrows[1] - 0.09, DATE, size=4.6)
         self.text(c3 + 0.04, nrows[6] - 0.09, "COMMENTS:", size=4.8, ha="left")
         self._projection_symbol(c3 + 0.52, Y0 + 0.33)
@@ -239,6 +249,9 @@ class View:
     def __init__(self, sheet, shape, kind, scale, origin, anchor=None, hidden=True, label=None, direction=None):
         self.s, self.scale = sheet, scale
         n, xd = direction if direction else VIEWS[kind]
+        self.xd = np.asarray(xd, float) / np.linalg.norm(xd)
+        nn = np.asarray(n, float) / np.linalg.norm(n)
+        self.yd = np.cross(nn, self.xd)
         self.vis, self.hid = project(shape, n, xd, hidden)
         allp = np.vstack(self.vis + self.hid) if (self.vis or self.hid) else np.zeros((1, 2))
         self.min, self.max = allp.min(0), allp.max(0)
@@ -254,6 +267,13 @@ class View:
             bb = self.bbox()
             sheet.text((bb[0] + bb[2]) / 2, bb[1] - 0.25, label, size=7)
 
+    def P3(self, pts3):
+        """model 3-D mm point(s) -> sheet inches (same projection as the HLR view)"""
+        a = np.atleast_2d(np.asarray(pts3, float))
+        uv = np.stack([a @ self.xd, a @ self.yd], axis=1)
+        out = self.P(uv)
+        return out[0] if np.ndim(pts3) == 1 else out
+
     def P(self, pts):
         """model 2-D mm -> sheet inches"""
         return (np.asarray(pts, float) - self.anchor) * MM * self.scale + self.origin
@@ -263,9 +283,64 @@ class View:
         return a[0], a[1], b[0], b[1]
 
 
+def ortho_dirs(n, xd):
+    """Third-angle view set from a chosen front view (normal toward viewer, screen-x)."""
+    n, xd = np.asarray(n, float), np.asarray(xd, float)
+    u = np.cross(n, xd)
+    iso_n = n + u + xd
+    return {"front": (tuple(n), tuple(xd)), "top": (tuple(u), tuple(xd)),
+            "right": (tuple(xd), tuple(-n)), "iso": (tuple(iso_n), tuple(xd - n))}
+
+
+def extents(shape, direction):
+    """2-D projected extents (mm) of a shape for a view direction, without drawing."""
+    vis, _ = project(shape, *direction, hidden=False)
+    a = np.vstack(vis)
+    return a.min(0), a.max(0)
+
+
+def layout(sheet, shape, dirs, scale, front_ll, gap=0.55, iso_c=None, iso_scale=None, hidden=False,
+           skip=(), vgap=None):
+    """Place front (lower-left corner at front_ll), top above it, right beside it, iso centred at iso_c."""
+    ex = {k: extents(shape, dirs[k]) for k in ("front", "top", "right")}
+    sz = {k: (ex[k][1] - ex[k][0]) * MM * scale for k in ex}
+    fx, fy = front_ll
+    v = {}
+    v["front"] = View(sheet, shape, None, scale, (fx, fy), anchor=ex["front"][0], hidden=hidden,
+                      direction=dirs["front"])
+    if "top" not in skip:
+        v["top"] = View(sheet, shape, None, scale, (fx, fy + sz["front"][1] + (gap if vgap is None else vgap)), anchor=ex["top"][0],
+                        hidden=hidden, direction=dirs["top"])
+    if "right" not in skip:
+        v["right"] = View(sheet, shape, None, scale, (fx + sz["front"][0] + gap, fy), anchor=ex["right"][0],
+                          hidden=hidden, direction=dirs["right"])
+    if iso_c is not None:
+        v["iso"] = View(sheet, shape, None, iso_scale or scale, iso_c, anchor="center", hidden=False,
+                        direction=dirs["iso"])
+    return v
+
+
+def dia_callout(s, view, centre3, r_mm, ang_deg, length, text, ha=None):
+    """Leader from the edge of a circle (centre3 in model mm, radius r_mm) out at ang_deg on the sheet."""
+    c = view.P3(centre3)
+    a = math.radians(ang_deg)
+    d = np.array([math.cos(a), math.sin(a)])
+    tip = c + d * r_mm * MM * view.scale
+    leader(s, tip, tip + d * length, text, ha=ha)
+
+
+def weight_txt(shape, density_lb_in3):
+    return f"{shape.Volume() / 16387.064 * density_lb_in3:.2f} LB"
+
+
+DENS = {"ss304": 0.289, "delrin": 0.051, "plywood": 0.020, "spf": 0.0155}
+
+
 # ------------------------------------------------------------------------------------------------
 def fmt(v_in, places=3):
-    return f"{v_in:.{places}f}"
+    """ANSI inch style: no leading zero for values under 1 (.503)."""
+    t = f"{v_in:.{places}f}"
+    return t[1:] if t.startswith("0.") else t
 
 
 def dim_linear(s, p1, p2, offset, text, horizontal=True, text_side=None):
