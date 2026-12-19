@@ -42,7 +42,7 @@ MECH = [
     ("Sanded plywood project panel, 1/2 in \u00d7 2 ft \u00d7 4 ft (wall panel, door, top strip, extension)", "202093791", "Home Depot", 1, 24.23, 0),
     ("Drawer slides, stainless (vertical door guides), pair", "13875A12", "McMaster-Carr", 1, 40.62, 0),
     ("Winch drive (drawings ME-74-004, -014 to -019)", None),
-    ("Acetal (Delrin) rod, 2 in dia. (winch drum sections)", "\u2014", "McMaster-Carr", 1, 30.00, 1),
+    ("Acetal (Delrin) rod, 2 in dia. (winch drum sections)", "\u2014", "McMaster-Carr", 1, 27.70, 0),
     ("304 stainless steel sheet (winch drum plates and brackets)", "8983K117", "McMaster-Carr", 1, 11.69, 0),
     ("304 stainless steel sheet (winch drum plates and brackets)", "8983K147", "McMaster-Carr", 1, 28.50, 0),
     ("304 stainless steel rod, 3/4 in (motor shaft coupler)", "89325K17", "McMaster-Carr", 1, 14.87, 0),
