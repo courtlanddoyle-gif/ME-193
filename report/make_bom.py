@@ -17,7 +17,6 @@ ELEC = [
     ("Protoboard, Perma-Proto half-size (3-pack, 1 used)", "571", "DigiKey", 1, 12.50, 0),
     ("Power and protection", None),
     ("12 V 7 Ah sealed lead-acid battery, Power-Sonic", "PS-1270 F2", "DigiKey", 1, 35.37, 0),
-    ("12 V 1 A smart battery charger, NOCO GENIUS1", "GENIUS1", "Amazon", 1, 34.95, 1),
     ("In-line ATO blade fuse holder, 16 AWG leads", "0FHA0001XP", "DigiKey", 1, 9.29, 0),
     ("ATO blade fuse, 15 A 32 V", "0287015.PXCN", "DigiKey", 1, 0.44, 0),
     ("P-channel MOSFET, \u221255 V (reverse-polarity protection)", "IRF4905PBF", "DigiKey", 1, 1.80, 0),
@@ -27,11 +26,10 @@ ELEC = [
     ("Electrolytic capacitor, 1000 \u00b5F 35 V (at motor driver)", "UVZ1V102MHD", "DigiKey", 1, 1.18, 0),
     ("Electrolytic capacitor, 470 \u00b5F 35 V (12 V bus)", "UVR1V471MPD", "DigiKey", 1, 0.61, 0),
     ("Ceramic capacitor, 0.1 \u00b5F 50 V (3.3 V rail)", "C320C104K5R5TA", "DigiKey", 1, 1.49, 0),
-    ("Insulated female quick-disconnect, 0.250 in (battery terminals)", "DPF14-250FIB-C", "DigiKey", 2, 0.50, 1),
+    ("Insulated female quick-disconnect, 0.250 in (battery terminals)", "DPF14-250FIB-C", "DigiKey", 2, 1.85, 0),
     ("Enclosures and wiring", None),
     ("Clear-lid polycarbonate enclosure, IP67, 8.6 \u00d7 6.3 in (motor box and battery box)", "PTR-28483-C", "DigiKey", 2, 16.50, 0),
     ("Cable gland, PG9, 4\u20136.4 mm", "NG-9512", "DigiKey", 2, 1.90, 0),
-    ("IP68 breathable protective vent, M12", "VENT-PS1NBK-N8002", "DigiKey", 2, 4.43, 0),
     ("Lever wire connector, 5-port (12 V and GND buses)", "221-415", "DigiKey", 2, 1.20, 1),
     ("Lever wire connector, 3-port (battery box)", "221-413", "DigiKey", 2, 0.90, 1),
     ("Hook-up wire, 16 AWG stranded, red, 25 ft", "\u2014", "DigiKey", 1, 8.00, 1),
@@ -47,37 +45,28 @@ MECH = [
     ("Drawer slides, stainless (vertical door guides), pair", "13875A12", "McMaster-Carr", 1, 40.62, 0),
     ("Winch drive (drawings ME-74-004, -014 to -019)", None),
     ("Acetal (Delrin) rod, 2 in dia. (winch drum sections)", "\u2014", "McMaster-Carr", 1, 30.00, 1),
-    ("304 stainless steel sheet (drum plates, drum bracket, pin brackets, adapter plate)", "8983K117", "McMaster-Carr", 1, 11.69, 0),
+    ("304 stainless steel sheet (custom brackets and plates)", "8983K117", "McMaster-Carr", 1, 11.69, 0),
+    ("304 stainless steel sheet (custom brackets and plates)", "8983K147", "McMaster-Carr", 1, 28.50, 0),
     ("304 stainless steel rod, 3/4 in (motor shaft coupler)", "89325K17", "McMaster-Carr", 1, 14.87, 0),
-    ("304 stainless steel shaft, 3/8 in \u00d7 6 in (intermediate shaft)", "89535K87", "McMaster-Carr", 1, 2.33, 1),
-    ("Lip seal, 3/8 in shaft (enclosure shaft exit)", "9562K42", "McMaster-Carr", 2, 10.00, 1),
+    ("304 stainless steel shaft, 3/8 in \u00d7 6 in (intermediate shaft)", "89535K87", "McMaster-Carr", 1, 3.43, 0),
+    ("Lip seal, 3/8 in shaft (enclosure shaft exit)", "9562K42", "McMaster-Carr", 2, 3.80, 0),
     ("Micro cheek block, 22 mm (cable pulleys)", "233", "Harken", 2, 24.00, 1),
     ("Cable and manual release", None),
     ("Stainless steel wire rope, FEP coated (per ft)", "3423T31", "McMaster-Carr", 10, 1.65, 0),
-    ("Wire rope clamp", "31985T19", "McMaster-Carr", 6, 1.85, 0),
-    ("Clevis pin, 18-8 stainless (manual-release pin), pack", "92390A269", "McMaster-Carr", 1, 8.00, 1),
+    ("Wire rope clamp", "31985T19", "McMaster-Carr", 2, 1.85, 0),
+    ("Clevis pin, 18-8 stainless (manual-release pin), pack", "92390A269", "McMaster-Carr", 1, 9.55, 0),
     ("Cotter pin, pack of 25 (retains clevis pin)", "92375A200", "McMaster-Carr", 1, 14.18, 0),
     ("Fasteners (all stainless)", None),
-    ("Screw, 2 in long, 18-8 (winch drum stack, 4 used), pack", "92314A253", "McMaster-Carr", 1, 8.00, 1),
-    ("Nylon-insert locknut, 18-8 (winch drum stack, 4 used), pack", "91831A011", "McMaster-Carr", 1, 6.00, 1),
-    ("Screw, 18-8 (top pulley, 2 used), pack", "92210A151", "McMaster-Carr", 1, 8.00, 1),
-    ("Nylon-insert locknut, 18-8 (top pulley, 2 used), pack", "91831A007", "McMaster-Carr", 1, 6.00, 1),
-    ("Wood screw, stainless (pin brackets and bottom pulley, 5 used), pack", "90294A150", "McMaster-Carr", 1, 8.00, 1),
+    ("Screw, 2 in long, 18-8 (winch drum stack, 4 used), pack", "92314A253", "McMaster-Carr", 1, 11.72, 0),
+    ("Nylon-insert locknut, 18-8 (winch drum stack, 4 used), pack", "91831A011", "McMaster-Carr", 1, 8.71, 0),
+    ("Screw, 18-8 (top pulley, 2 used), pack", "92210A151", "McMaster-Carr", 1, 8.46, 0),
+    ("Nylon-insert locknut, 18-8 (top pulley, 2 used), pack", "91831A007", "McMaster-Carr", 1, 6.01, 0),
+    ("Wood screw, stainless (pin brackets and bottom pulley, 5 used), pack", "90294A150", "McMaster-Carr", 1, 8.44, 0),
     ("Hex bolt, M5 \u00d7 16, with flat washer and hex nut, 18-8 (motor bracket)", "\u2014", "Hardware store", 4, 1.00, 1),
     ("Pan-head wood screw, #8 \u00d7 5/16 in, stainless (adapter plate to enclosure)", "\u2014", "Hardware store", 9, 0.25, 1),
-    ("Set screw, M3 \u00d7 8, stainless (shaft coupler)", "\u2014", "Hardware store", 2, 0.50, 1),
+    ("Cup-point set screw, 18-8 stainless (shaft coupler, 2 used), pack", "92311A245", "McMaster-Carr", 1, 8.70, 0),
     ("Sealing", None),
     ("Silicone sealant (enclosures, shaft and cable entries, bolts)", "\u2014", "Home Depot", 1, 6.50, 1),
-]
-UNUSED = [
-    ("Purchased for planned features (not installed in Prototype 2)", None),
-    ("Precision real-time clock breakout, DS3231 (planned)", "3013", "Adafruit", 1, 17.50, 0),
-    ("Lithium coin cell, CR1220 (clock backup, planned)", "380", "Adafruit", 1, 0.95, 0),
-    ("Current, voltage and power sensor, INA260 breakout (planned stall detection)", "4226", "Adafruit", 1, 9.95, 0),
-    ("Limit switch (planned door end-stops)", "D2HW-C201H", "DigiKey", 1, 2.00, 1),
-    ("Piezo buzzer, PS1240", "160", "Adafruit", 1, 1.50, 0),
-    ("Red and green 5 mm LEDs with 330 \u03a9 resistors", "WP7113SRD / SGD", "DigiKey", 1, 1.09, 0),
-    ("12 V push-pull solenoid (locking pin, dropped from design)", "413", "Adafruit", 1, 14.95, 0),
 ]
 
 money = lambda v: f"${v:,.2f}"
@@ -141,26 +130,22 @@ def main(src, out):
             body.remove(el)
     sect = body[-1]
     para(doc, "C. Bill of Materials", bold=True)
-    para(doc, "This BOM lists the parts installed in Prototype 2. Quantities are the amounts used; items sold "
+    para(doc, "This BOM lists the parts on the Prototype 2 door. Quantities are the amounts used; items sold "
               "only in packs or lengths are listed as one pack. Custom parts are made from the stock items "
               "below, as shown in the drawings in Appendix H (ME-74-001 to ME-74-021). Prices marked * are "
-              "estimates. Parts bought for planned features but not installed are listed separately and are "
-              "not included in the prototype total.")
+              "estimates.")
     t1, n, s1 = build_table(tmpl, ELEC, 1, "Total, electronics")
     body.insert(len(body) - 1, t1); para(doc, "")
     t2, n, s2 = build_table(tmpl, MECH, n, "Total, mechanical")
     body.insert(len(body) - 1, t2)
     para(doc, "")
-    para(doc, f"Prototype 2 total (as built): {money(s1 + s2)}", bold=True)
-    para(doc, "")
-    t3, n, s3 = build_table(tmpl, UNUSED, n, "Total, not installed")
-    body.insert(len(body) - 1, t3)
+    para(doc, f"Prototype 2 total: {money(s1 + s2)}", bold=True)
     para(doc, "")
     para(doc, "* Estimated price.", italic=True)
     # keep section properties last
     body.remove(sect); body.append(sect)
     doc.save(out)
-    print(f"electronics {money(s1)}  mechanical {money(s2)}  total {money(s1+s2)}  not installed {money(s3)}")
+    print(f"electronics {money(s1)}  mechanical {money(s2)}  total {money(s1+s2)}")
 
 
 if __name__ == "__main__":
