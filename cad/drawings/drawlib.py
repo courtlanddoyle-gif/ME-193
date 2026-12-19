@@ -27,7 +27,7 @@ MM = 1 / 25.4
 TEAM = "RELIABLE AUTOMATIC\nCHICKEN COOP DOOR"
 DRAFTERS = "Courtland"           # default name in the DRAWN box
 # who designed each part (shown in the DRAWN box), by drawing number
-DESIGNERS = {}
+DESIGNERS = {"ME-193-012": "Raph", "ME-193-013": "Raph", "ME-193-017": "Raph", "ME-193-019": "Josh"}
 DATE = datetime.date.today().strftime("%m/%d/%y")
 REV = "P2"                      # Prototype 2
 from matplotlib import font_manager as _fm  # noqa: E402
