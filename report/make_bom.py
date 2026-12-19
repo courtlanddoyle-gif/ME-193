@@ -20,7 +20,6 @@ ELEC = [
     ("In-line ATO blade fuse holder, 16 AWG leads", "0FHA0001XP", "DigiKey", 1, 9.29, 0),
     ("ATO blade fuse, 15 A 32 V", "0287015.PXCN", "DigiKey", 1, 0.44, 0),
     ("P-channel MOSFET, \u221255 V (reverse-polarity protection)", "IRF4905PBF", "DigiKey", 1, 1.80, 0),
-    ("Zener diode, 15 V 1 W (MOSFET gate protection)", "1N4744A", "DigiKey", 1, 0.20, 1),
     ("Resistor, 100 k\u03a9 1/4 W (MOSFET gate pull-down)", "\u2014", "DigiKey", 1, 0.10, 1),
     ("TVS diode, 17.1 V standoff, unidirectional", "P6KE20A", "DigiKey", 2, 0.70, 0),
     ("Electrolytic capacitor, 1000 \u00b5F 35 V (at motor driver)", "UVZ1V102MHD", "DigiKey", 1, 1.18, 0),
@@ -39,9 +38,8 @@ ELEC = [
 ]
 MECH = [
     ("Wall panel and door (drawings ME-74-005 to -011)", None),
-    ("Lumber, 2 \u00d7 4 in \u00d7 8 ft SPF stud (wall frame, feet, booster block)", "321711458", "Home Depot", 2, 5.00, 0),
-    ("Sanded plywood project panel, 1/2 in \u00d7 2 ft \u00d7 4 ft (wall panel, door, top strip, extension)", "202093791", "Home Depot", 1, 27.26, 0),
-    ("Exterior wood screws, assorted (wood frame)", "\u2014", "Home Depot", 1, 10.00, 1),
+    ("Lumber, 2 \u00d7 4 in \u00d7 8 ft SPF stud (wall frame, feet, booster block)", "321711458", "Home Depot", 2, 4.25, 0),
+    ("Sanded plywood project panel, 1/2 in \u00d7 2 ft \u00d7 4 ft (wall panel, door, top strip, extension)", "202093791", "Home Depot", 1, 24.23, 0),
     ("Drawer slides, stainless (vertical door guides), pair", "13875A12", "McMaster-Carr", 1, 40.62, 0),
     ("Winch drive (drawings ME-74-004, -014 to -019)", None),
     ("Acetal (Delrin) rod, 2 in dia. (winch drum sections)", "\u2014", "McMaster-Carr", 1, 30.00, 1),
@@ -50,7 +48,7 @@ MECH = [
     ("304 stainless steel rod, 3/4 in (motor shaft coupler)", "89325K17", "McMaster-Carr", 1, 14.87, 0),
     ("304 stainless steel shaft, 3/8 in \u00d7 6 in (intermediate shaft)", "89535K87", "McMaster-Carr", 1, 3.43, 0),
     ("Lip seal, 3/8 in shaft (enclosure shaft exit)", "9562K42", "McMaster-Carr", 2, 3.80, 0),
-    ("Micro cheek block, 22 mm (cable pulleys)", "233", "Harken", 2, 24.00, 1),
+    ("Micro cheek block, 22 mm (cable pulleys)", "233", "Harken", 2, 20.95, 0),
     ("Cable and manual release", None),
     ("Stainless steel wire rope, FEP coated (per ft)", "3423T31", "McMaster-Carr", 10, 1.65, 0),
     ("Wire rope clamp", "31985T19", "McMaster-Carr", 2, 1.85, 0),
@@ -62,11 +60,8 @@ MECH = [
     ("Screw, 18-8 (top pulley, 2 used), pack", "92210A151", "McMaster-Carr", 1, 8.46, 0),
     ("Nylon-insert locknut, 18-8 (top pulley, 2 used), pack", "91831A007", "McMaster-Carr", 1, 6.01, 0),
     ("Wood screw, stainless (pin brackets and bottom pulley, 5 used), pack", "90294A150", "McMaster-Carr", 1, 8.44, 0),
-    ("Hex bolt, M5 \u00d7 16, with flat washer and hex nut, 18-8 (motor bracket)", "\u2014", "Hardware store", 4, 1.00, 1),
-    ("Pan-head wood screw, #8 \u00d7 5/16 in, stainless (adapter plate to enclosure)", "\u2014", "Hardware store", 9, 0.25, 1),
+    ("Assorted bolts and wood screws", "\u2014", "Home Depot", 1, 10.00, 1),
     ("Cup-point set screw, 18-8 stainless (shaft coupler, 2 used), pack", "92311A245", "McMaster-Carr", 1, 8.70, 0),
-    ("Sealing", None),
-    ("Silicone sealant (enclosures, shaft and cable entries, bolts)", "\u2014", "Home Depot", 1, 6.50, 1),
 ]
 
 money = lambda v: f"${v:,.2f}"
