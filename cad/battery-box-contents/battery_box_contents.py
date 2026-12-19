@@ -34,8 +34,8 @@ import wago as wg  # noqa: E402
 
 # ---------------- placement in the battery box (box Z-up coords) ----------------
 CLEAR = 2.0                       # gap to the latch wall and the +X end wall
-WAGO_GAP = 2.0                    # between the two WAGOs
-WAGO_X = tuple(15.0 + s * (wg.WIDTH[3] + WAGO_GAP) / 2 for s in (-1, 1))   # side by side along the hinge wall
+WAGO_GAP = 2.0                    # between the two WAGOs' backs
+WAGO_CX = 15.0                    # middle of the pair along the hinge wall
 WAGO_Z = 40.0                     # centre height above the box base
 
 
@@ -78,13 +78,9 @@ def battery_box_locations():
     x1 = box.IN_BOT_W / 2 - CLEAR                         # +X end wall
     # battery part (Y-up, standing) lying on its side: part X -> box X, part Y -> box Y, part Z -> box Z
     bat = cq.Location(cq.Vector(x1 - BAT_L / 2, y0, floor_top + BAT_W / 2))
-    # wago: part X -> box -X (ports in a horizontal row), part Y -> box -Y (levers face in),
-    #       part Z -> box +Z (wire openings face up, toward the lid)
     k = ((box.IN_TOP_D - box.IN_BOT_D) / 2) / (box.BODY_H - box.FLOOR_Z)   # wall draft (y per z)
-    tilt = cq.Location(cq.Vector(), cq.Vector(1, 0, 0), -math.degrees(math.atan(k)))
-    wall_y = box.IN_BOT_D / 2 + (WAGO_Z - box.FLOOR_Z) * k
-    rot = cq.Location(cq.Vector(), cq.Vector(0, 0, 1), 180)
-    wagos = [cq.Location(cq.Vector(x, wall_y, WAGO_Z)) * tilt * rot for x in WAGO_X]
+    wagos = wg.wall_pair_locations(+1, WAGO_CX, WAGO_Z, k, box.IN_BOT_D / 2,
+                                   z0=box.FLOOR_Z, gap=WAGO_GAP)
     return bat, wagos
 
 
@@ -105,17 +101,8 @@ if __name__ == "__main__":
     latches = [box.make_latch(s).val() for s in (-1, 1)]
     others = {"body": body, "lid": lid, "latch_l": latches[0], "latch_r": latches[1]}
     placed = {"battery": bat.val().moved(bat_loc)}
-    # push each wago against the wall (keep 0.05 mm so they don't count as interfering)
-    nrm = cq.Vector(0, 1, 0)
     for i, loc in enumerate(wago_locs):
-        w = wago.val().moved(loc)
-        d = w.distance(body)
-        if w.intersect(body).Volume() > 1e-6:
-            d = -1.0
-            while w.moved(cq.Location(nrm * d)).intersect(body).Volume() > 1e-6:
-                d -= 0.5
-        step = d - 0.05
-        wago_locs[i] = cq.Location(nrm * step) * loc
+        wago_locs[i] = wg.push_to_wall(wago.val(), loc, body, +1)
         placed[f"wago_{i+1}"] = wago.val().moved(wago_locs[i])
         print(f"wago {i+1}: gap to wall {placed[f'wago_{i+1}'].distance(body):.3f} mm")
     bad = 0

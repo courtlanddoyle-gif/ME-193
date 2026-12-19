@@ -11,7 +11,7 @@ slots, which run along the motor axis.** Each bolt passes where two slots cross,
 | `motor_box_gear_motor_placed.step` | Gear motor and bracket, positioned on the plate |
 | `motor_box_fasteners_placed.step` | All the hardware below, positioned (insert like the others) |
 | `mb_M5x16_hex_bolt.step`, `mb_M5_washer.step`, `mb_M5_hex_nut.step`, `mb_no8x5-16_pan_wood_screw.step` | One part file per fastener type |
-| `motor_box_wagos_placed.step` | 2 × WAGO 221-415 (5-port) on the plate, positioned (insert like the others) |
+| `motor_box_wagos_placed.step` | 2 × WAGO 221-415 (5-port) on the latch-side wall, positioned (insert like the others) |
 | `motor_box_adapter_plate_mm.dxf` | Flat outline and holes for laser or waterjet, in mm (plate corner at 0,0) |
 | `plate_top_view.png` | Plate layout with hole and slot coordinates |
 
@@ -57,11 +57,12 @@ It lands in the right place, origin to origin. Do the plate first, then the plac
 - Checked: no interference between any fastener and the plate, bracket, box body, lid or latches.
 
 ## WAGO 221-415 connectors (`motor_box_wagos_placed.step`, `wagos_preview.png`)
-- There are 2 × 5-port WAGOs (29.9 × 18.6 × 8.4 mm). They're stuck to the plate **back to back**, 2 mm apart, with their **wire openings facing outwards**:
-  one faces the shaft end and one faces the motor end.
-- They sit in the open area on the latch side of the plate, centred at (0, −25) in box coordinates (mm).
-  That's 8 mm or more from the motor, bolts and wood screws.
-  To move them, change `CENTRE` in `motor_box_wagos.py`, or drag them in SolidWorks.
+- There are 2 × 5-port WAGOs (29.9 × 18.6 × 8.4 mm). They're **stuck to the latch-side wall**, **back to back** with 2 mm between them,
+  with the **wire openings facing outwards** (one toward each end of the box) and the levers facing into the box.
+  They're flush with the wall (0.05 mm gap) and tilted to its draft.
+- They're centred at X = 0 (the middle of the wall), 45 mm up from the box base. They're 18 mm or more from the motor, plate and screws.
+  **I don't have the Arduino board's position in the motor box**, so slide them next to it in SolidWorks,
+  or change `CENTRE_X` / `CENTRE_Z` in `motor_box_wagos.py`.
 - The parts themselves are in `../wago/`.
 
 ![wagos](wagos_preview.png)

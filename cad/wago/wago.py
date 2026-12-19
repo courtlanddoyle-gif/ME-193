@@ -57,3 +57,37 @@ if __name__ == "__main__":
         a.add(b, name=f"wago_{pn}_housing", color=BODY_COLOR)
         a.add(l, name=f"wago_{pn}_levers", color=LEVER_COLOR)
         a.save(str(HERE / f"WAGO_{pn}_colored.step"))
+
+
+def wall_pair_locations(wall, centre_x, centre_z, draft_k, wall_y0, z0=0.0, gap=2.0):
+    """Two WAGOs stuck to a side wall of a PTR-28483 body (box Z-up frame), back to back,
+    wire openings facing outwards (-X and +X), levers facing into the box, ports in a vertical row.
+    wall = +1 for the hinge wall (+Y), -1 for the latch wall (-Y). wall_y0 = |y| of the inside wall at z0.
+    Each WAGO is tilted to the wall draft; use push_to_wall() to seat it."""
+    import math
+    out = []
+    tilt = cq.Location(cq.Vector(), cq.Vector(1, 0, 0), -wall * math.degrees(math.atan(draft_k)))
+    wall_y = wall * (wall_y0 + (centre_z - z0) * draft_k)
+    for sgn in (-1, 1):            # openings toward -X, then +X
+        if wall > 0:   # part Y -> -Y
+            rot = cq.Location(cq.Vector(), cq.Vector(1, 0, sgn), 180)
+        else:          # part Y -> +Y
+            rot = cq.Location(cq.Vector(), cq.Vector(0, 1, 0), 90 * sgn)
+        x = centre_x + sgn * (DEPTH / 2 + gap / 2)
+        out.append(cq.Location(cq.Vector(x, wall_y, centre_z)) * tilt * rot)
+    return out
+
+
+def push_to_wall(shape, loc, body, wall, clearance=0.05):
+    """Slide shape (at loc) along Y toward/away from the wall until it is `clearance` away."""
+    n = cq.Vector(0, wall, 0)
+    w = shape.moved(loc)
+    if w.intersect(body).Volume() > 1e-6:
+        d = -0.5
+        while w.moved(cq.Location(n * d)).intersect(body).Volume() > 1e-6:
+            d -= 0.5
+        w2 = w.moved(cq.Location(n * d))
+        d = d + w2.distance(body) - clearance
+    else:
+        d = w.distance(body) - clearance
+    return cq.Location(n * d) * loc

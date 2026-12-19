@@ -1,6 +1,5 @@
-"""Two WAGO 221-415 (5-port) connectors on the motor box adapter plate, back to back,
-wire openings facing outwards (one toward each end of the box), in the free area on the
-latch side of the plate (the motor sits on the hinge side). Stuck down with tape/adhesive.
+"""Two WAGO 221-415 (5-port) connectors stuck to the latch-side wall of the motor box,
+back to back, wire openings facing outwards (one toward each end of the box), levers facing in.
 """
 import sys
 from pathlib import Path
@@ -12,23 +11,23 @@ sys.path[:0] = [str(HERE), str(HERE / "../wago"), str(HERE / "../ptr-28483"), st
 import motor_plate as mp  # noqa: E402
 import wago as wg  # noqa: E402
 
-CENTRE = (0.0, -25.0)      # box coords (mm), between the motor and the latch-side screws
-BACK_GAP = 2.0             # between the two backs
+import ptr28483 as box  # noqa: E402
+
+CENTRE_X, CENTRE_Z = 0.0, 45.0   # middle of the pair on the latch wall (box coords, mm; Z from the box base)
+BACK_GAP = 2.0                   # between the two backs
+DRAFT_K = ((box.IN_TOP_D - box.IN_BOT_D) / 2) / (box.BODY_H - box.FLOOR_Z)
 
 
 def locations():
-    rx = cq.Location(cq.Vector(), cq.Vector(1, 0, 0), 90)        # part Y -> up, part Z (openings) -> -Y
-    out = []
-    for sgn in (-1, 1):                                            # openings toward -X, then +X
-        rz = cq.Location(cq.Vector(), cq.Vector(0, 0, 1), 90 * sgn)   # part Z: -Y -> -X or +X
-        x = CENTRE[0] + sgn * (wg.DEPTH / 2 + BACK_GAP / 2)
-        out.append(cq.Location(cq.Vector(x, CENTRE[1], mp.PLATE_TOP)) * rz * rx)
-    return out
+    body = box.make_body().val()
+    solid = wg.make_wago_solid(5).val()
+    locs = wg.wall_pair_locations(-1, CENTRE_X, CENTRE_Z, DRAFT_K, box.IN_BOT_D / 2,
+                                  z0=box.FLOOR_Z, gap=BACK_GAP)
+    return [wg.push_to_wall(solid, l, body, -1) for l in locs]
 
 
 if __name__ == "__main__":
     import fasteners as fs
-    import ptr28483 as box
     body, lev = wg.make_wago(5)
     solid = body.union(lev).val()
     others = {"plate": mp.make_plate().val(), "body": box.make_body().val(), "lid": box.make_lid().val()}
@@ -44,8 +43,8 @@ if __name__ == "__main__":
     bad = sum(1 for p in placed for o in others.values() if p.intersect(o).Volume() > 1e-3)
     bad += placed[0].intersect(placed[1]).Volume() > 1e-3
     print("interferences:", bad)
-    near = min(p.distance(o) for p in placed for k, o in others.items() if k != "plate")
-    print(f"closest other part: {near:.1f} mm")
+    near = min(p.distance(o) for p in placed for k, o in others.items() if k not in ("plate", "body"))
+    print(f"closest other part: {near:.1f} mm; gap to wall: {min(p.distance(others['body']) for p in placed):.3f} mm")
 
     from make_box_variants import Z_UP_TO_Y_UP
     a = cq.Assembly(name="motor_box_wagos_placed")
