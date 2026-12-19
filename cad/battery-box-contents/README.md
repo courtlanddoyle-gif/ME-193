@@ -14,7 +14,7 @@
 - The terminal positions and the blue cover height (12 mm) are estimated from the datasheet drawing and photos.
 - **Placement (matches your photo):**
   - The battery lies on its side with the label up, the long way along the box.
-  - The blue top cover faces the hinge wall, with the terminals at the end away from the padlock-tab side.
+  - The blue top cover faces the hinge wall, with the terminals at the top end as seen in your photo (−X).
   - It's pushed 2 mm off the latch wall and 2 mm off the end wall.
 - It rests on the 5 mm floor bosses, so its bottom is at 8.5 mm. The label face is 6.5 mm below the top of the box body, so the lid closes.
   The terminal tips are 35 mm from the hinge wall, which leaves room for the faston connectors and wires.
