@@ -1,4 +1,4 @@
-"""Assembly drawings ME-193-001 ... ME-193-005, two sheets each:
+"""Assembly drawings ME-74-001 ... ME-74-005, two sheets each:
   sheet 1: assembled front / top / right / iso views with overall dimensions
   sheet 2: exploded iso view with balloons and a bill of materials
 
@@ -304,17 +304,17 @@ def a002():
     nano = compound([c["shape"] for c in bb["children"] if c["name"].startswith("nano")])
     board = compound([c["shape"] for c in bb["children"] if c["name"].startswith("perma")])
     items = [
-        Item("ME-193-020", "MOTOR BOX ENCLOSURE, MODIFIED", k("motor_box_body", mb)),
+        Item("ME-74-020", "MOTOR BOX ENCLOSURE, MODIFIED", k("motor_box_body", mb)),
         Item("PTR-28483", "ENCLOSURE LID, CLEAR (W/ ENCL.)", k("motor_box_lid", mb), (0, 10.5, -2.0), in_ortho=False),
         Item("PTR-28483", "LATCH (SUPPLIED W/ ENCLOSURE)",
              k("motor_box_latch_left", mb) + k("motor_box_latch_right", mb)),
-        Item("ME-193-019", "MOTOR BOX ADAPTER PLATE", k("motor_box_adapter_plate_V2", mb), (0, 0, -3.0)),
+        Item("ME-74-019", "MOTOR BOX ADAPTER PLATE", k("motor_box_adapter_plate_V2", mb), (0, 0, -3.0)),
         Item("#8 X 5/16", "PAN HEAD WOOD SCREW, #8 X 5/16", k("mb_no8x5-16_pan_wood_screw_1", fa), (0, 0, -4.0)),
         Item("M5 X 16", "HEX BOLT, M5 X 16, 18-8 SS", k("mb_M5x16_hex_bolt_1", fa), (0, 0, -2.0)),
         Item("60GB-775F", "12 V GEAR MOTOR W/ BRACKET, 60 RPM", [gear], (0, 0, -4.6)),
         Item("M5", "FLAT WASHER, M5, 18-8 SS", k("mb_M5_washer_1", fa), (0, -2.6, -6.2)),
         Item("M5", "HEX NUT, M5, 18-8 SS", k("mb_M5_hex_nut_1", fa), (0, -2.6, -6.8)),
-        Item("ME-193-018", "MOTOR SHAFT COUPLER", k("motor_coupler", co), (1.6, 0, -4.6)),
+        Item("ME-74-018", "MOTOR SHAFT COUPLER", k("motor_coupler", co), (1.6, 0, -4.6)),
         Item("M3 X 8", "SOCKET HEAD CAP SCREW (SET SCREW)", k("M3x8_set_screw_1", co), (1.6, 0.6, -4.6)),
         Item("9562K42", "LIP SEAL, 3/8 SHAFT", seals, [(2.8, 0, -4.6), (3.5, 0, -4.6)]),
         Item("ADAFRUIT 1609", "PERMA-PROTO HALF BREADBOARD", [board], (0, 0, -5.2)),
@@ -322,9 +322,9 @@ def a002():
         Item("WAGO 221-415", "LEVER CONNECTOR, 5-PORT", nodes("WAGO_221-415_colored", mb), (0, 0, -5.2)),
         Item("NG-9512", "CABLE GLAND", gl, (0, 2.2, 0)),
     ]
-    AsmDrawing("ME-193-002", "Motor Box Assembly", items, 1 / 3, "1:3", 1 / 4, "1:4",
+    AsmDrawing("ME-74-002", "Motor Box Assembly", items, 1 / 3, "1:3", 1 / 4, "1:4",
                ["LID NOT SHOWN IN FRONT, TOP AND RIGHT\nVIEWS (CLEAR POLYCARBONATE).",
-                "MOTOR BOX HANGS OFF THE PLATFORM;\nBACK SUPPORTED BY ME-193-011.",
+                "MOTOR BOX HANGS OFF THE PLATFORM;\nBACK SUPPORTED BY ME-74-011.",
                 "SHAFT HOLE IN END WALL SEALED WITH\nLIP SEALS (ITEM 12).",
                 "WIRE PER WIRING DIAGRAM."],
                (3.7, 2.95), gap=0.6, vgap=0.5, iso_c=(8.7, 6.2), ex_scale=1 / 4, ex_c=(4.6, 4.9),
@@ -338,7 +338,7 @@ def a003():
     wagos = [compound([a["shape"], b["shape"]]) for a, b in
              zip(nodes("battery_box_wago_1", ct), nodes("battery_box_wago_1_levers", ct))]
     items = [
-        Item("ME-193-021", "BATTERY BOX ENCLOSURE, MODIFIED", nodes("battery_box_body", bx)),
+        Item("ME-74-021", "BATTERY BOX ENCLOSURE, MODIFIED", nodes("battery_box_body", bx)),
         Item("PTR-28483", "ENCLOSURE LID, CLEAR (W/ ENCL.)", nodes("battery_box_lid", bx), (0, 0, -7.0),
              in_ortho=False),
         Item("PTR-28483", "LATCH (SUPPLIED W/ ENCLOSURE)",
@@ -348,7 +348,7 @@ def a003():
         Item("WAGO 221-413", "LEVER CONNECTOR, 3-PORT", wagos, (1.2, 0, -4.0)),
         Item("NG-9512", "CABLE GLAND", gl, (0, -2.2, 0)),
     ]
-    AsmDrawing("ME-193-003", "Battery Box Assembly", items, 1 / 3, "1:3", 1 / 4, "1:4",
+    AsmDrawing("ME-74-003", "Battery Box Assembly", items, 1 / 3, "1:3", 1 / 4, "1:4",
                ["LID NOT SHOWN IN FRONT, TOP AND RIGHT\nVIEWS (CLEAR POLYCARBONATE).",
                 "WAGO CONNECTORS ADHERED TO THE\nINSIDE OF THE HINGE WALL.",
                 "BATTERY RESTS ON THE ENCLOSURE FLOOR."],
@@ -361,19 +361,19 @@ def a004():
     drums = sorted(nodes("Delrin drum", wd), key=lambda n: n["shape"].BoundingBox().xmin)
     dz = -3.2
     items = [
-        Item("ME-193-016", "WINCH DRUM BRACKET", nodes("Winch Drum Bracket", wd), (0, 0, -1.4)),
-        Item("ME-193-017", "BRACKET BOOSTER BLOCK", nodes("Winch bracket booster block", wd)),
-        Item("ME-193-014", "WINCH DRUM PLATE", plates, [(-1.3, 0, dz), (0, 0, dz), (1.3, 0, dz)]),
-        Item("ME-193-015", "WINCH DRUM SECTION", drums, [(-0.65, 0, dz), (0.65, 0, dz)]),
+        Item("ME-74-016", "WINCH DRUM BRACKET", nodes("Winch Drum Bracket", wd), (0, 0, -1.4)),
+        Item("ME-74-017", "BRACKET BOOSTER BLOCK", nodes("Winch bracket booster block", wd)),
+        Item("ME-74-014", "WINCH DRUM PLATE", plates, [(-1.3, 0, dz), (0, 0, dz), (1.3, 0, dz)]),
+        Item("ME-74-015", "WINCH DRUM SECTION", drums, [(-0.65, 0, dz), (0.65, 0, dz)]),
         Item("89535K87", "SHAFT, 3/8 X 6 IN, 304 SS", nodes("Intermediary Shaft", wd), (0, 0, -5.4)),
         Item("92314A253", "SCREW, 2 IN LONG, 18-8 SS", nodes("2 inch Bolt for winch drum_92314A253", wd),
              (3.4, 0, dz)),
         Item("91831A011", "NYLON-INSERT LOCKNUT, 18-8 SS", nodes("Nut for winch drum_91831A011", wd),
              (-2.9, 0, dz)),
     ]
-    AsmDrawing("ME-193-004", "Winch Drum Assembly", items, 0.5, "1:2", 0.5, "1:2",
+    AsmDrawing("ME-74-004", "Winch Drum Assembly", items, 0.5, "1:2", 0.5, "1:2",
                ["DRUM STACK: PLATE, DELRIN, PLATE,\nDELRIN, PLATE (ITEMS 3, 4).",
-                "SHAFT PASSES THROUGH BRACKET EARS\nAND DRUM STACK; COUPLED TO MOTOR\nBY ME-193-018.",
+                "SHAFT PASSES THROUGH BRACKET EARS\nAND DRUM STACK; COUPLED TO MOTOR\nBY ME-74-018.",
                 "BRACKET AND BOOSTER BLOCK MOUNT\nTO PLYWOOD WALL PANEL."],
                (4.0, 3.7), gap=0.9, vgap=0.8, iso_c=(8.6, 6.3), ex_scale=0.6,
                ex_c=(4.2, 5.3), ex_sc_txt="3:5", reach=0.6).run()
@@ -383,18 +383,18 @@ def a005():
     screws = [n for n in top("Wood Screw - for slides and pin bracket_90294A150")
               if n["shape"].BoundingBox().ymin > 5 * IN]
     items = [
-        Item("ME-193-009", "DOOR", top("Door body")),
-        Item("ME-193-010", "DOOR TOP STRIP", top("Top plate for door"), (0, 2.0, 0)),
-        Item("ME-193-012", "PIN BRACKET - TOP", nodes("Top_Bracket"), (0, 0, -2.0)),
-        Item("ME-193-013", "PIN BRACKET - BOTTOM", nodes("Bottom_Bracket"), (0, 0, -3.2)),
+        Item("ME-74-009", "DOOR", top("Door body")),
+        Item("ME-74-010", "DOOR TOP STRIP", top("Top plate for door"), (0, 2.0, 0)),
+        Item("ME-74-012", "PIN BRACKET - TOP", nodes("Top_Bracket"), (0, 0, -2.0)),
+        Item("ME-74-013", "PIN BRACKET - BOTTOM", nodes("Bottom_Bracket"), (0, 0, -3.2)),
         Item("90294A150", "WOOD SCREW", screws, (0, 0, -4.8)),
         Item("92390A269", "CLEVIS PIN", top("Clevis Pin_92390A269"), (0, 0, -6.5)),
         Item("92375A200", "COTTER PIN", top("Cotter Pin_92375A200"), (3.0, 0, 0)),
     ]
-    AsmDrawing("ME-193-005", "Door Assembly", items, 1 / 4, "1:4", 1 / 6, "1:6",
+    AsmDrawing("ME-74-005", "Door Assembly", items, 1 / 4, "1:4", 1 / 6, "1:6",
                ["PIN BRACKET (ITEMS 3, 4) SCREWED TO\nDOOR FACE THROUGH BOTH PLATES.",
                 "WINCH LINE ATTACHES AT CLEVIS PIN.",
-                "DOOR RIDES ON DRAWER SLIDES\n(SEE ME-193-001)."],
+                "DOOR RIDES ON DRAWER SLIDES\n(SEE ME-74-001)."],
                (3.7, 3.35), gap=0.6, vgap=0.6, iso_c=(8.9, 6.3), iso1_scale=1 / 6, ex_scale=1 / 5,
                ex_c=(4.3, 5.4), ex_sc_txt="1:5").run()
 
@@ -416,21 +416,21 @@ def a001():
     low_screws = [n for n in top("Wood Screw - for slides and pin bracket_90294A150")
                   if n["shape"].BoundingBox().ymin < 5 * IN]
     items = [
-        Item("ME-193-006/007", "WALL FRAME, 2X4 (4X 24 IN, 3X 21 IN)", top("Wooden frame")),
-        Item("ME-193-008", "PLYWOOD WALL PANEL", top("Plywood wall plate")),
-        Item("ME-193-011", "PLATFORM EXTENSION", top("extension piece for platform"), bal_abs=(6.2, 4.62)),
+        Item("ME-74-006/007", "WALL FRAME, 2X4 (4X 24 IN, 3X 21 IN)", top("Wooden frame")),
+        Item("ME-74-008", "PLYWOOD WALL PANEL", top("Plywood wall plate")),
+        Item("ME-74-011", "PLATFORM EXTENSION", top("extension piece for platform"), bal_abs=(6.2, 4.62)),
         Item("13875A12", "DRAWER SLIDE", top("Drawer slides_13875A12"), (0, 0, -2.0)),
-        Item("ME-193-005", "DOOR ASSEMBLY", [door], (0, 9.0, -4.0)),
+        Item("ME-74-005", "DOOR ASSEMBLY", [door], (0, 9.0, -4.0)),
         Item("HARKEN 233", "MICRO CHEEK BLOCK, 22 MM", pulleys, (0, 0, -3.0)),
         Item("92210A151", "SCREW, 18-8 SS (TOP BLOCK)", top("18-8 Bolt for pulley_92210A151"), (0, 0, -4.5)),
         Item("91831A007", "NYLON-INSERT LOCKNUT, 18-8 SS", top("18-8 Nut_91831A007"), (0, 0, 2.0)),
         Item("90294A150", "WOOD SCREW (BOTTOM BLOCK)", low_screws, (0, 0, -4.5)),
-        Item("ME-193-002", "MOTOR BOX ASSEMBLY", [mbox], (-10.0, 0, -6.0), bal_abs=(5.0, 2.6)),
-        Item("ME-193-004", "WINCH DRUM ASSEMBLY", top("Winch Drum Assembly"), (0, 0, -7.0)),
-        Item("ME-193-003", "BATTERY BOX ASSEMBLY", [bbox_], (-10.0, 0, -6.0), bal_abs=(6.2, 5.1)),
+        Item("ME-74-002", "MOTOR BOX ASSEMBLY", [mbox], (-10.0, 0, -6.0), bal_abs=(5.0, 2.6)),
+        Item("ME-74-004", "WINCH DRUM ASSEMBLY", top("Winch Drum Assembly"), (0, 0, -7.0)),
+        Item("ME-74-003", "BATTERY BOX ASSEMBLY", [bbox_], (-10.0, 0, -6.0), bal_abs=(6.2, 5.1)),
     ]
-    AsmDrawing("ME-193-001", "Chicken Coop Door Assembly", items, 1 / 12, "1:12", 1 / 20, "1:20",
-               ["SUB-ASSEMBLIES: ME-193-002 MOTOR BOX,\n-003 BATTERY BOX, -004 WINCH DRUM,\n-005 DOOR.",
+    AsmDrawing("ME-74-001", "Chicken Coop Door Assembly", items, 1 / 12, "1:12", 1 / 20, "1:20",
+               ["SUB-ASSEMBLIES: ME-74-002 MOTOR BOX,\n-003 BATTERY BOX, -004 WINCH DRUM,\n-005 DOOR.",
                 "DOOR SHOWN RAISED (OPEN).",
                 "WINCH LINE RUNS FROM DRUM OVER THE\nCHEEK BLOCKS TO THE DOOR CLEVIS PIN\n(NOT SHOWN)."],
                (3.6, 2.95), gap=0.6, vgap=0.5, iso_c=(8.7, 6.4), iso1_scale=1 / 20,

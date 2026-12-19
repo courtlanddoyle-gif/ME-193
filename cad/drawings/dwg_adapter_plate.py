@@ -1,4 +1,4 @@
-"""ME-193-019  Motor box adapter plate."""
+"""ME-74-019  Motor box adapter plate."""
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -13,7 +13,7 @@ X0, Y0 = mp.PLATE_X[0], mp.PLATE_Y[0]           # datum: lower-left corner in th
 W, H = mp.PLATE_X[1] - X0, mp.PLATE_Y[1] - Y0
 SC = 0.5
 
-s = D.Sheet("Motor Box Adapter Plate", "ME-193-019", "1:2", "304 STAINLESS STEEL, 0.125 SHEET",
+s = D.Sheet("Motor Box Adapter Plate", "ME-74-019", "1:2", "304 STAINLESS STEEL, 0.125 SHEET",
             weight=D.weight_txt(mp.make_plate().val(), D.DENS["ss304"]),
             notes=["ORDINATE DIMENSIONS FROM LOWER-LEFT\nCORNER OF TOP VIEW (DATUM 0,0).",
                    "12X HOLES: CLEARANCE FOR #8 WOOD SCREWS\nINTO ENCLOSURE FLOOR BOSSES.",
@@ -79,6 +79,6 @@ D.leader(s, c, c + np.array([0.2, -0.3]), f"4X R{D.fmt(cr/IN)}")
 fb = front.bbox()
 D.dim_linear(s, (fb[0], fb[1]), (fb[0], fb[3]), -0.3, D.fmt(mp.PLATE_T/IN), horizontal=False, text_side="left")
 
-out = HERE / "pdf" / "ME-193-019_motor_box_adapter_plate"
+out = HERE / "pdf" / "ME-74-019_motor_box_adapter_plate"
 s.save(str(out) + ".pdf", str(out) + ".png")
 print("saved", out)

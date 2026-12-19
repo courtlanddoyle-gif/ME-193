@@ -1,4 +1,4 @@
-"""Part drawings ME-193-006 ... ME-193-021 (ME-193-019, the adapter plate, is dwg_adapter_plate.py).
+"""Part drawings ME-74-006 ... ME-74-021 (ME-74-019, the adapter plate, is dwg_adapter_plate.py).
 
 Geometry comes from the team's SolidWorks STEP exports in source_step/ (the pin bracket and
 motor box bodies were taken from the assemblies, where their holes were cut).
@@ -74,17 +74,17 @@ def lumber(no, L, qty, use):
 
 
 def d006():
-    lumber("ME-193-006", 24, 4, "2 WALL FRAME, 2 FEET")
+    lumber("ME-74-006", 24, 4, "2 WALL FRAME, 2 FEET")
 
 
 def d007():
-    lumber("ME-193-007", 21, 3, "WALL FRAME")
+    lumber("ME-74-007", 21, 3, "WALL FRAME")
 
 
 # ------------------------------------------------------------------------------------------------
 def d008():
     p = load("plywood_wall_plate.step")          # X 0..24, Y 0..0.5 (thk), Z 0..-24
-    s = D.Sheet("Plywood Wall Panel", "ME-193-008", "1:6", "1/2 IN PLYWOOD", finish="NONE",
+    s = D.Sheet("Plywood Wall Panel", "ME-74-008", "1:6", "1/2 IN PLYWOOD", finish="NONE",
                 weight=D.weight_txt(p, D.DENS["plywood"]),
                 notes=["ORDINATE DIMENSIONS FROM LOWER-LEFT\nCORNER OF FRONT VIEW (DATUM 0,0).",
                        "DOOR OPENING 10.00 X 12.00, OPEN AT\nBOTTOM EDGE.",
@@ -119,10 +119,10 @@ def d008():
 
 def d009():
     p = load("door_body.step")                   # X 0..14, Y 0..0.5, Z 0..-12
-    s = D.Sheet("Door", "ME-193-009", "1:4", "1/2 IN PLYWOOD", finish="NONE",
+    s = D.Sheet("Door", "ME-74-009", "1:4", "1/2 IN PLYWOOD", finish="NONE",
                 weight=D.weight_txt(p, D.DENS["plywood"]),
                 notes=["ORDINATE DIMENSIONS FROM LOWER-LEFT\nCORNER OF FRONT VIEW (DATUM 0,0).",
-                       "3X HOLES: MOUNT PIN BRACKET\n(ME-193-012 / ME-193-013).",
+                       "3X HOLES: MOUNT PIN BRACKET\n(ME-74-012 / ME-74-013).",
                        "TOLERANCE ON CUT EDGES \u00b1 1/16."])
     v = D.layout(s, p, D.ortho_dirs((0, -1, 0), (1, 0, 0)), 0.25, (3.9, 3.35), gap=0.5,
                  iso_c=(9.2, 5.9), iso_scale=0.125)
@@ -165,13 +165,13 @@ def strip(no, title, fname, L_in, scale, sc_txt, notes):
 
 
 def d010():
-    s = strip("ME-193-010", "Door Top Strip", "door_top_strip.step", 14.0, 0.25, "1:4",
+    s = strip("ME-74-010", "Door Top Strip", "door_top_strip.step", 14.0, 0.25, "1:4",
               ["RIP FROM 1/2 IN PLYWOOD. NO HOLES.", "TOLERANCE ON CUT EDGES \u00b1 1/16."])
     save(s, "door_top_strip")
 
 
 def d011():
-    s = strip("ME-193-011", "Platform Extension", "platform_extension.step", 200 / IN, 0.5, "1:2",
+    s = strip("ME-74-011", "Platform Extension", "platform_extension.step", 200 / IN, 0.5, "1:2",
               ["RIP FROM 1/2 IN PLYWOOD. NO HOLES.",
                "SUPPORTS THE BACK OF THE MOTOR BOX\nWHERE IT OVERHANGS THE PLATFORM.",
                "TOLERANCE ON CUT EDGES \u00b1 1/16."])
@@ -208,7 +208,7 @@ def pin_bracket_face(s, f, big_d, top):
 
 def d012():
     p = load("pin_bracket_top.step")             # X 0..1.4, profile in Y-Z, Z 0..-3.6
-    s = D.Sheet("Pin Bracket - Top", "ME-193-012", "1:1", "304 STAINLESS STEEL, 0.090 SHEET",
+    s = D.Sheet("Pin Bracket - Top", "ME-74-012", "1:1", "304 STAINLESS STEEL, 0.090 SHEET",
                 weight=D.weight_txt(p, D.DENS["ss304"]),
                 notes=["ORDINATE DIMENSIONS FROM LOWER-LEFT\nCORNER OF FRONT VIEW (DATUM 0,0).",
                        "BEND RADIUS R.09 TYP. 2 BENDS, 90\u00b0.",
@@ -232,7 +232,7 @@ def d012():
 
 def d013():
     p = load("pin_bracket_bottom.step")          # flat 1.4 x .09 x 3.6
-    s = D.Sheet("Pin Bracket - Bottom", "ME-193-013", "1:1", "304 STAINLESS STEEL, 0.090 SHEET",
+    s = D.Sheet("Pin Bracket - Bottom", "ME-74-013", "1:1", "304 STAINLESS STEEL, 0.090 SHEET",
                 weight=D.weight_txt(p, D.DENS["ss304"]),
                 notes=["ORDINATE DIMENSIONS FROM LOWER-LEFT\nCORNER OF FRONT VIEW (DATUM 0,0).",
                        "FLAT PART, NO BENDS.",
@@ -271,13 +271,13 @@ def drum_disc(no, title, fname, od, thk, mat, dens, qty, extra):
 
 
 def d014():
-    s = drum_disc("ME-193-014", "Winch Drum Plate", "drum_plate.step", 2.5, 0.09,
+    s = drum_disc("ME-74-014", "Winch Drum Plate", "drum_plate.step", 2.5, 0.09,
                   "304 STAINLESS STEEL, 0.090 SHEET", D.DENS["ss304"], 3, "BREAK ALL SHARP EDGES. DEBURR.")
     save(s, "winch_drum_plate")
 
 
 def d015():
-    s = drum_disc("ME-193-015", "Winch Drum Section", "delrin_drum.step", 2.0, 18 / IN,
+    s = drum_disc("ME-74-015", "Winch Drum Section", "delrin_drum.step", 2.0, 18 / IN,
                   "DELRIN (ACETAL) 2 IN ROD", D.DENS["delrin"], 2, "CUT FROM 2 IN DIA ROD. FACE BOTH ENDS.")
     save(s, "winch_drum_section")
 
@@ -285,7 +285,7 @@ def d015():
 # ------------------------------------------------------------------------------------------------
 def d016():
     p = load("winch_drum_bracket.step")          # base in X-Z at Y 0..0.09, ears at |X| 1.234..1.324
-    s = D.Sheet("Winch Drum Bracket", "ME-193-016", "1:1", "304 STAINLESS STEEL, 0.090 SHEET",
+    s = D.Sheet("Winch Drum Bracket", "ME-74-016", "1:1", "304 STAINLESS STEEL, 0.090 SHEET",
                 weight=D.weight_txt(p, D.DENS["ss304"]),
                 notes=["BEND RADIUS R.09 INSIDE TYP. 2 BENDS, 90\u00b0.",
                        "EAR SIDES TANGENT TO R.50 TOP.",
@@ -328,10 +328,10 @@ def d016():
 
 def d017():
     p = load("booster_block.step")               # X 0..2.288, Y 0..0.553 (thk), Z 0..-2.0
-    s = D.Sheet("Bracket Booster Block", "ME-193-017", "1:1", "WOOD (PINE)", finish="NONE",
+    s = D.Sheet("Bracket Booster Block", "ME-74-017", "1:1", "WOOD (PINE)", finish="NONE",
                 weight=D.weight_txt(p, D.DENS["spf"]),
                 notes=["ORDINATE DIMENSIONS FROM LOWER-LEFT\nCORNER OF FRONT VIEW (DATUM 0,0).",
-                       "HOLE PATTERN MATCHES WINCH DRUM\nBRACKET BASE (ME-193-016).",
+                       "HOLE PATTERN MATCHES WINCH DRUM\nBRACKET BASE (ME-74-016).",
                        "TOLERANCE ON CUT EDGES \u00b1 1/32."])
     v = D.layout(s, p, D.ortho_dirs((0, 1, 0), (1, 0, 0)), 1.0, (4.2, 3.35), gap=1.3, vgap=0.65,
                  iso_c=(9.45, 6.6), iso_scale=0.6)
@@ -352,7 +352,7 @@ def d017():
 
 def d018():
     p = load("motor_coupler.step")               # axis Z, motor end Z = 0, set screws on +Y
-    s = D.Sheet("Motor Shaft Coupler", "ME-193-018", "2:1", "304 STAINLESS STEEL, 3/4 IN ROD",
+    s = D.Sheet("Motor Shaft Coupler", "ME-74-018", "2:1", "304 STAINLESS STEEL, 3/4 IN ROD",
                 weight=D.weight_txt(p, D.DENS["ss304"]),
                 notes=["CUT FROM 3/4 IN DIA ROD. FACE BOTH ENDS.",
                        f"{DIM}8 MM BORE DRILLED THRU FIRST, THEN\n{DIM}3/8 BORE FROM OPPOSITE END.",
@@ -389,7 +389,7 @@ def centerline(s, a, b):
 
 def d020():
     p = load("motor_box_body.step")              # Y up 0..85.5, X +-105, Z +-91.5
-    s = box_sheet("ME-193-020", "Motor Box (Modified)",
+    s = box_sheet("ME-74-020", "Motor Box (Modified)",
                   ["PURCHASED ENCLOSURE. MODIFY ONLY BY\nADDING THE 2 HOLES DIMENSIONED.",
                    "CABLE GLAND HOLE IN HINGE WALL.",
                    "MOTOR SHAFT HOLE IN END WALL,\nCONCENTRIC WITH MOTOR SHAFT.",
@@ -415,7 +415,7 @@ def d020():
 
 def d021():
     p = load("battery_box_body.step")
-    s = box_sheet("ME-193-021", "Battery Box (Modified)",
+    s = box_sheet("ME-74-021", "Battery Box (Modified)",
                   ["PURCHASED ENCLOSURE. MODIFY ONLY BY\nADDING THE HOLE DIMENSIONED.",
                    "CABLE GLAND HOLE IN END WALL.",
                    "LID, LATCHES AND HINGES NOT SHOWN."])

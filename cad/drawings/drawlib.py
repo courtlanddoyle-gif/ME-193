@@ -27,7 +27,7 @@ MM = 1 / 25.4
 TEAM = "RELIABLE AUTOMATIC\nCHICKEN COOP DOOR"
 DRAFTERS = "Courtland"           # default name in the DRAWN box
 # who designed each part (shown in the DRAWN box), by drawing number
-DESIGNERS = {"ME-193-012": "Raph", "ME-193-013": "Raph", "ME-193-017": "Raph", "ME-193-019": "Josh"}
+DESIGNERS = {"ME-74-012": "Raph", "ME-74-013": "Raph", "ME-74-017": "Raph", "ME-74-019": "Josh"}
 DATE = datetime.date.today().strftime("%m/%d/%y")
 REV = "P2"                      # Prototype 2
 from matplotlib import font_manager as _fm  # noqa: E402
@@ -120,7 +120,7 @@ class Sheet:
         self.line([(X0, rows[-2]), (c2, rows[-2])], lw=0.4)
         self.text(X0 + 0.05, Y1 - 0.13, "TEAM", size=9, ha="left")
         self.text(c1 - 0.02, Y1 - 0.13, TEAM, size=5.2, ha="left", va="center")
-        self.text(X0 + 0.05, rows[-2] - 0.12, "ME-193: SENIOR DESIGN", size=5.5, ha="left")
+        self.text(X0 + 0.05, rows[-2] - 0.12, "ME 74: SENIOR DESIGN", size=5.5, ha="left")
         self.line([(c1 - 0.05, rows[-2]), (c1 - 0.05, Y1)], lw=0.4)
         self.line([(X0, Y0 + 0.2), (c2, Y0 + 0.2)], lw=0.4)
         self.text((X0 + c2) / 2, Y0 + 0.1, "APPLICATION", size=5.5)
