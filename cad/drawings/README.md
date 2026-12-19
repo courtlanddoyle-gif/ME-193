@@ -1,9 +1,26 @@
-# ME-193 part drawings
+# ME-193 drawings
 
 ANSI A (11 x 8.5 in) sheets, third-angle projection, inches, REV P2. The PDFs print true to scale.
 
-- `ME-193_part_drawings_006-021.pdf`: every part drawing in one file.
-- `pdf/`: each sheet as its own PDF, with a PNG preview.
+- `ME-193_drawing_package_001-021.pdf`: everything, assemblies first (26 pages).
+- `ME-193_assembly_drawings_001-005.pdf`: the assembly drawings only.
+- `ME-193_part_drawings_006-021.pdf`: the part drawings only.
+- `ME-193_drawings_individual.zip` and `pdf/`: each sheet as its own PDF (`pdf/` also has PNG previews).
+
+## Assembly drawings (2 sheets each)
+
+Sheet 1 has the assembled front, top, right and iso views with overall dimensions.
+Sheet 2 has the exploded iso view with balloons and the bill of materials.
+
+| DWG | Assembly |
+|---|---|
+| 001 | Chicken coop door, full assembly |
+| 002 | Motor box assembly |
+| 003 | Battery box assembly |
+| 004 | Winch drum assembly |
+| 005 | Door assembly |
+
+## Part drawings
 
 | DWG | Part | Material |
 |---|---|---|
@@ -27,12 +44,14 @@ ANSI A (11 x 8.5 in) sheets, third-angle projection, inches, REV P2. The PDFs pr
 ## Regenerating
 
 ```bash
+python assemblies.py          # 001-005 (about 8 min; SHEET=1 or SHEET=2 renders one sheet only)
 python parts.py               # 006-018, 020, 021
 python parts.py 012 016       # only the drawings listed
 python dwg_adapter_plate.py   # 019
 ```
 
 - Geometry comes from the SolidWorks STEP exports in `source_step/`.
+- The assemblies use the full assembly STEP, `source_step/full_assembly.step.gz`. `asmload.py` reads it, and the first run caches the parsed parts in `.asm_cache/`.
 - The pin brackets and the motor box body were taken from the assemblies, where their holes were cut.
 - Sheet layout, the title block and the dimension helpers are in `drawlib.py`.
 - The name in each DRAWN box comes from `DESIGNERS` in `drawlib.py`, keyed by drawing number.

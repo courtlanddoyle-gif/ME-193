@@ -9,3 +9,4 @@ __pycache__/
 
 # downloaded vendor CAD (re-fetched by scripts)
 cad/*/_vendor/
+.asm_cache/
