@@ -5,7 +5,7 @@
 | `battery_box_contents_placed.step` | **Battery and both WAGOs already in position, in the battery box's coordinates.** Open `battery_box` → Insert Component → pick this → green ✔ without clicking in the view. They land in place, origin to origin |
 | `PS-1270_battery.step` | Battery as one part (standing upright, base on Y = 0) |
 | `PS-1270_battery_colored.step` | Same battery split into colored bodies (grey case, blue cover, red/black terminal bases) |
-| `WAGO_221-413.step` | 3-port lever connector (McMaster 8904T12), base on Y = 0, wire openings facing +Z |
+| WAGO parts | In `../wago/` (3-port 221-413 and 5-port 221-415) |
 
 ![preview](preview.png)
 
@@ -19,12 +19,11 @@
 - It rests on the 5 mm floor bosses, so its bottom is at 8.5 mm. The label face is 6.5 mm below the top of the box body, so the lid closes.
   The terminal tips are 35 mm from the hinge wall, which leaves room for the faston connectors and wires.
 
-## WAGO 221-413
-- 18.8 W × 18.6 D × 8.4 H, from the McMaster drawing. It has the 3 wire openings, orange levers and a front lip. The internal clamps aren't modelled.
-- **Two of them are stuck to the hinge-side wall** (the right side in your photo):
-  - Their bases are flush with the wall, tilted to the wall's draft, with a 0.05 mm gap so SolidWorks doesn't flag an interference.
-  - The levers face into the box and the wire openings point toward the battery terminals.
-  - They're centred 40 mm up from the bottom, at 2 mm and 27 mm along the box.
+## WAGO 221-413 (3-port)
+- Modelled in `../wago/wago.py`: 18.8 W × 18.6 D × 8.4 H, from McMaster's drawing. It has a clear housing, orange levers and 3 wire openings. The internal clamps aren't modelled.
+- **Two of them sit side by side on the hinge-side wall** (the right side in your photo), 2 mm apart, centred 40 mm up from the bottom.
+  - Each one's 3 ports run in a horizontal row, with the levers facing into the box and the **wire openings facing up** toward the lid.
+  - Their bases are flush with the wall (tilted to the wall's draft), with a 0.05 mm gap so SolidWorks doesn't flag an interference.
   - To move them, change `WAGO_X` / `WAGO_Z` in the script, or just drag them in SolidWorks.
 - Checked: no interference between the battery, the WAGOs, and the box body, lid or latches.
 

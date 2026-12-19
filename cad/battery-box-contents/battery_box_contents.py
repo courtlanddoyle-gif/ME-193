@@ -29,15 +29,13 @@ TERM_X = -BAT_L / 2 + 9.0   # terminals near the -X end (ASSUMED from the datash
 TERM_Z = (-20.0, 20.0)      # (+ red, - black)
 TAB_W, TAB_T, TAB_H = 4.75, 0.8, 6.0   # F1 faston 0.187" x 0.032", reaches TH = 100
 
-# ---------------- WAGO 221-413 (McMaster 8904T12 drawing) ----------------
-WG_W, WG_D, WG_H = 18.8, 18.6, 8.4
-WG_LEVER_T = 1.0
-WG_PITCH = 5.65
-WG_HOLE_W, WG_HOLE_H, WG_HOLE_Z0 = 5.0, 4.4, 0.6
+sys.path.insert(0, str(HERE / "../wago"))
+import wago as wg  # noqa: E402
 
 # ---------------- placement in the battery box (box Z-up coords) ----------------
 CLEAR = 2.0                       # gap to the latch wall and the +X end wall
-WAGO_X = (2.0, 27.0)              # centres along the hinge wall
+WAGO_GAP = 2.0                    # between the two WAGOs
+WAGO_X = tuple(15.0 + s * (wg.WIDTH[3] + WAGO_GAP) / 2 for s in (-1, 1))   # side by side along the hinge wall
 WAGO_Z = 40.0                     # centre height above the box base
 
 
@@ -70,26 +68,7 @@ def battery_solid():
 
 
 def make_wago():
-    body_h = WG_H - WG_LEVER_T
-    zf, zb = WG_D / 2, -WG_D / 2           # front (wire entry) / back
-    body = (cq.Workplane("XY").box(WG_W, body_h, WG_D, centered=(True, False, True))
-            .edges("|Y").fillet(1.2).faces(">Y").edges("|X and >Z").fillet(3.0))
-    # foot lip at the front bottom
-    body = body.union(cq.Workplane("XY").box(WG_W - 0.4, 0.6, 1.0).translate((0, 0.3, zf - 0.2)))
-    xs = [(-1 + i) * WG_PITCH * 1.1 for i in range(3)]
-    for x in xs:   # wire openings
-        body = body.cut(cq.Workplane("XY").box(WG_HOLE_W, WG_HOLE_H, 12, centered=(True, False, False))
-                        .edges("|Z").fillet(0.6).translate((x, WG_HOLE_Z0, zf - 12 + 0.01)))
-    for x in xs:   # test/hinge windows on the rear of the top
-        body = body.cut(cq.Workplane("XY").box(4.0, 1.0, 4.0).translate((x, body_h - 0.5 + 0.01, zb + 4.0)))
-    levers = None
-    for x in xs:
-        lv = (cq.Workplane("XY").box(5.6, WG_LEVER_T + 2.0, 12.0, centered=(True, False, False))
-              .translate((x, body_h - 2.0, zf - 12.3))
-              .edges("|Y").fillet(1.0).faces(">Y").edges().fillet(0.4))
-        levers = lv if levers is None else levers.union(lv)
-    levers = levers.cut(body)
-    return body, levers
+    return wg.make_wago(3)
 
 
 def battery_box_locations():
@@ -99,11 +78,12 @@ def battery_box_locations():
     x1 = box.IN_BOT_W / 2 - CLEAR                         # +X end wall
     # battery part (Y-up, standing) lying on its side: part X -> box X, part Y -> box Y, part Z -> box Z
     bat = cq.Location(cq.Vector(x1 - BAT_L / 2, y0, floor_top + BAT_W / 2))
-    # wago: part X -> box -Z, part Y -> box -Y (levers face in), part Z -> box -X (openings face -X)
+    # wago: part X -> box -X (ports in a horizontal row), part Y -> box -Y (levers face in),
+    #       part Z -> box +Z (wire openings face up, toward the lid)
     k = ((box.IN_TOP_D - box.IN_BOT_D) / 2) / (box.BODY_H - box.FLOOR_Z)   # wall draft (y per z)
     tilt = cq.Location(cq.Vector(), cq.Vector(1, 0, 0), -math.degrees(math.atan(k)))
     wall_y = box.IN_BOT_D / 2 + (WAGO_Z - box.FLOOR_Z) * k
-    rot = cq.Location(cq.Vector(), cq.Vector(1, 0, -1), 180)
+    rot = cq.Location(cq.Vector(), cq.Vector(0, 0, 1), 180)
     wagos = [cq.Location(cq.Vector(x, wall_y, WAGO_Z)) * tilt * rot for x in WAGO_X]
     return bat, wagos
 
@@ -157,13 +137,12 @@ if __name__ == "__main__":
               "term_base_pos": cq.Color(0.80, 0.10, 0.10), "term_base_neg": cq.Color(0.08, 0.08, 0.08),
               "terminal_pos": cq.Color(0.85, 0.85, 0.87), "terminal_neg": cq.Color(0.85, 0.85, 0.87)}
     cq.exporters.export(bat, str(HERE / "PS-1270_battery.step"))
-    cq.exporters.export(wago, str(HERE / "WAGO_221-413.step"))
     bat_asm = cq.Assembly(name="PS-1270_battery_colored")
     for n, p in bat_parts.items():
         bat_asm.add(p, name=f"ps1270_{n}", color=colors[n])
     bat_asm.save(str(HERE / "PS-1270_battery_colored.step"))
 
-    grey, orange = cq.Color(0.45, 0.45, 0.47), cq.Color(0.95, 0.55, 0.10)
+    grey, orange = wg.BODY_COLOR, wg.LEVER_COLOR
     a = cq.Assembly(name="battery_box_contents_placed")
     a.add(bat, name="battery_box_PS-1270_battery", loc=Z_UP_TO_Y_UP * bat_loc, color=cq.Color(0.86, 0.87, 0.86))
     for i, loc in enumerate(wago_locs):
